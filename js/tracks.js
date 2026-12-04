@@ -10,7 +10,7 @@ window.ROOTS_TRACKS = [
     duration: "01:11",
     bpm: 168,
     key: "N/A",
-    src: "assets/music/FLY - 168 BPM.mp3",
+    src: "assets/music/FLY - 168 BPM.mp3?v=20261204-1230",
     art: "assets/art/art-1.svg",
   },
 ];
