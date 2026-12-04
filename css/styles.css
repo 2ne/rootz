@@ -115,7 +115,8 @@ body::before {
 }
 
 .site-header .social-links {
-  position: absolute;
+  position: fixed;
+  z-index: 15;
   top: 22px;
   right: 24px;
   left: auto;
@@ -124,7 +125,8 @@ body::before {
 }
 
 .site-brand {
-  position: absolute;
+  position: fixed;
+  z-index: 15;
   top: 12px;
   left: 24px;
   margin: 0;
