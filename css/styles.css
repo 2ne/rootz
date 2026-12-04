@@ -119,7 +119,7 @@ body {
 }
 
 .page {
-  width: min(726px, calc(100% - 32px));
+  width: min(900px, calc(100% - 32px));
   margin: 0 auto;
   padding-bottom: 48px;
 }
