@@ -169,7 +169,7 @@ body::before {
 .track-head,
 .track-row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 72px 64px 56px;
+  grid-template-columns: 56px minmax(0, 1fr) 72px 110px 64px 56px;
   align-items: center;
   column-gap: 18px;
 }
@@ -180,6 +180,7 @@ body::before {
 
 .track-head > div:nth-child(n + 3),
 .track-row > .col-duration,
+.track-row > .col-genre,
 .track-row > .col-bpm,
 .track-row > .col-key {
   text-align: center;
@@ -301,6 +302,7 @@ body::before {
 }
 
 .col-duration,
+.col-genre,
 .col-bpm,
 .col-key {
   font-size: 12px;
@@ -813,7 +815,7 @@ body::before {
 
   .track-head,
   .track-row {
-    grid-template-columns: 44px minmax(0, 1fr) 42px 32px 28px;
+    grid-template-columns: 44px minmax(0, 1fr) 42px 88px 32px 28px;
     column-gap: 8px;
   }
 
@@ -843,6 +845,7 @@ body::before {
   .track-title,
   .track-artist,
   .col-duration,
+  .col-genre,
   .col-bpm,
   .col-key {
     font-size: 11px;
