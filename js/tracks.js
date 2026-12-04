@@ -58,6 +58,7 @@ window.ROOTS_TRACKS = [
 /** Social links + contact form target — update before going live */
 window.ROOTS_CONFIG = {
   contactEmail: "strangesoulmusic@gmail.com",
+  discordInvite: "https://discord.gg/YbWP9Cayfq",
   socials: [
     { label: "Instagram", href: "https://instagram.com/", icon: "instagram" },
     { label: "SoundCloud", href: "https://soundcloud.com/", icon: "soundcloud" },
