@@ -494,27 +494,33 @@ body::before {
 }
 
 .share-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 1px solid rgba(255, 253, 224, 0.2);
-  border-radius: 8px;
-  background: #000;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 253, 224, 0.22);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.82);
   color: #fffde0;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
   cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.share-toggle svg {
+  display: block;
 }
 
 .share-toggle:hover,
-.share-toggle:focus-visible {
+.share-toggle:focus-visible,
+.share-toggle[aria-expanded="true"] {
   color: var(--accent);
   border-color: var(--accent);
+  background: #000;
+  transform: translateY(-2px);
 }
 
 .share-menu {
