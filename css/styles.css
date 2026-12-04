@@ -75,6 +75,13 @@ body::before {
   height: 48px;
   margin-top: 14px;
   overflow: visible;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+.logo-waveform:focus-visible {
+  filter: drop-shadow(0 0 4px rgba(253, 181, 21, 0.7));
 }
 
 .site-header .social-links {
