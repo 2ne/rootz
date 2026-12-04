@@ -93,8 +93,9 @@ body::before {
   margin: 0;
   color: #fffde0;
   font-family: var(--font);
-  font-size: 34px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 800;
+  font-style: italic;
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -667,7 +668,7 @@ body::before {
   .site-brand {
     top: 10px;
     left: 12px;
-    font-size: 26px;
+    font-size: 19px;
   }
 
   .site-header .social-icon,
