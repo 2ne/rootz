@@ -19,11 +19,14 @@
   <path d="M119 34H125V43H131V49H139V57H132V63H119V58H112V51H116V43H119Z" fill="#fff"/>
   <path d="M101 53H111V59H119V65H109V62H102Z" fill="#fff"/>
   <path d="M120 42H124V49H120Z" fill="#fff"/>
-  <!-- eyes and nose -->
-  <path d="M108 44h5v6h-5zM132 44h5v6h-5z" fill="#fff"/>
-  <path d="M110 46h2v3h-2zM134 46h2v3h-2z" fill="#111"/>
+  <!-- angry furrowed brows and narrowed eyes -->
+  <path d="M105 39L116 43L115 47L104 44Z" fill="#08080b"/>
+  <path d="M130 43L141 39L142 44L131 47Z" fill="#08080b"/>
+  <path d="M108 46h6v4h-6zM132 46h6v4h-6z" fill="#fff"/>
+  <path d="M111 46h3v4h-3zM133 46h3v4h-3z" fill="#111"/>
   <path d="M122 54h6v4h-6z" fill="#f58aa9"/>
-  <path d="M125 58h3v3h-3zM119 61h6v2h-6z" fill="#17151c"/>
+  <!-- grumpy downturned mouth -->
+  <path d="M124 59h3v3h-3zM118 62h6v2h-6zM127 62h6v2h-6z" fill="#17151c"/>
   <!-- whiskers -->
   <path d="M97 55h12v2H97zM96 61h13v2H96zM136 55h12v2h-12zM137 61h11v2h-11z" fill="#fff"/>
   <!-- little white paws -->
