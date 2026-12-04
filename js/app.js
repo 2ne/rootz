@@ -124,6 +124,7 @@
                 <svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
               </button>
             </div>
+            <img class="track-art" src="${track.art}" alt="${track.title} cover art" loading="lazy" />
             <div class="col-title" role="cell">
               <div class="track-title">${track.title}</div>
               <div class="track-artist">${track.artist}</div>
