@@ -425,8 +425,9 @@ body::before {
   font-family: "Rafaella", cursive !important;
   font-weight: 400;
   text-transform: none;
-  letter-spacing: -0.035em;
-  word-spacing: -0.12em;
+  letter-spacing: -0.075em;
+  word-spacing: -0.28em;
+  white-space: nowrap;
 }
 
 .section-lede {
