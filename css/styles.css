@@ -347,6 +347,13 @@ body::before {
   font-variant-numeric: tabular-nums;
 }
 
+.track-row > .col-duration,
+.track-row > .col-genre,
+.track-row > .col-bpm,
+.track-row > .col-key {
+  color: #777;
+}
+
 /* —— Connect —— */
 .connect-section {
   margin-top: 72px;
