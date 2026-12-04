@@ -77,7 +77,7 @@ body {
   left: 24px;
   margin: 0;
   color: #fffde0;
-  font-family: "Rafaella", Georgia, serif;
+  font-family: "Kaushan Script", Georgia, serif;
   font-size: 34px;
   font-weight: 400;
   line-height: 1;
@@ -263,7 +263,7 @@ body {
 
 .connect-section h2 {
   margin: 0 0 8px;
-  font-family: "Rafaella", Georgia, serif;
+  font-family: "Kaushan Script", Georgia, serif;
   font-size: clamp(38px, 6vw, 54px);
   line-height: 1.1;
   font-weight: 400;
