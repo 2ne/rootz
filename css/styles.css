@@ -130,15 +130,15 @@ body::before {
   z-index: 15;
   top: 12px;
   left: 24px;
-  margin: 0;
-  color: #fffde0;
-  font-family: "Nunito", var(--font);
-  font-size: 22px;
-  font-weight: 800;
-  font-style: italic;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  display: block;
+  width: 150px;
+  line-height: 0;
+}
+
+.site-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .site-header .social-links a {
@@ -890,7 +890,7 @@ body::before {
   .site-brand {
     top: 10px;
     left: 12px;
-    font-size: 19px;
+    width: 124px;
   }
 
   .site-header .social-icon,
