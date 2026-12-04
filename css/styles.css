@@ -70,11 +70,11 @@ body::before {
 
 .logo-waveform {
   display: block;
-  width: min(726px, calc(100vw - 32px));
+  width: min(900px, calc(100vw - 32px));
   max-width: none;
-  height: 30px;
-  margin-top: 12px;
-  color: #000;
+  height: 48px;
+  margin-top: 14px;
+  overflow: visible;
 }
 
 .site-header .social-links {
@@ -679,8 +679,8 @@ body::before {
 
   .logo-waveform {
     width: calc(100vw - 20px);
-    height: 26px;
-    margin-top: 10px;
+    height: 38px;
+    margin-top: 12px;
   }
 
   .avatar {
