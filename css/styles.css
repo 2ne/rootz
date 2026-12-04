@@ -209,7 +209,7 @@ body::before {
 .track-head,
 .track-row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 72px 110px 64px 56px;
+  grid-template-columns: 56px minmax(0, 1fr) 72px 110px 64px 56px 36px;
   align-items: center;
   column-gap: 18px;
 }
@@ -255,6 +255,30 @@ body::before {
 
 .track-row.is-active {
   box-shadow: none;
+}
+
+.col-download {
+  display: grid;
+  place-items: center;
+}
+
+.track-download {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  color: #777;
+  text-decoration: none;
+  transition: color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.track-download:hover,
+.track-download:focus-visible {
+  color: var(--accent);
+  background: rgba(253, 181, 21, 0.1);
+  transform: translateY(-1px);
+  outline: none;
 }
 
 .lbl-short {
@@ -892,7 +916,7 @@ body::before {
 
   .track-head,
   .track-row {
-    grid-template-columns: 44px minmax(0, 1fr) 42px 88px 32px 28px;
+    grid-template-columns: 44px minmax(0, 1fr) 42px 88px 32px 28px 28px;
     column-gap: 8px;
   }
 
