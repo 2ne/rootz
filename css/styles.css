@@ -247,8 +247,8 @@ body::before {
 }
 
 .seek { -webkit-appearance: none; appearance: none; position: absolute; left: 0; right: 0; top: -2px; width: 100%; height: 4px; margin: 0; background: linear-gradient(var(--accent), var(--accent)) 0 / var(--progress, 0%) 100% no-repeat, rgba(255, 255, 255, 0.06); cursor: pointer; outline: none; }
-.seek::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 22px; border: 0; border-radius: 0; background: url("../assets/eyes.png") center / contain no-repeat; opacity: 1; }
-.seek::-moz-range-thumb { width: 36px; height: 22px; border: 0; border-radius: 0; background: url("../assets/eyes.png") center / contain no-repeat; opacity: 1; }
+.seek::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 22px; border: 0; border-radius: 0; background: url("../assets/eyes.png") center / contain no-repeat; opacity: 1; filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000) drop-shadow(0 2px 2px rgba(0,0,0,.9)); }
+.seek::-moz-range-thumb { width: 36px; height: 22px; border: 0; border-radius: 0; background: url("../assets/eyes.png") center / contain no-repeat; opacity: 1; filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000) drop-shadow(0 2px 2px rgba(0,0,0,.9)); }
 .seek:focus-visible { outline: none; }
 .seek:focus-visible::-webkit-slider-thumb { filter: drop-shadow(0 0 3px var(--accent)); }
 .seek:focus-visible::-moz-range-thumb { filter: drop-shadow(0 0 3px var(--accent)); }
