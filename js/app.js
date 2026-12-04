@@ -22,6 +22,10 @@
   const contactForm = document.getElementById("contact-form");
   const socialLinks = document.getElementById("social-links");
   const waveform = document.getElementById("logo-waveform");
+  const shareToggle = document.getElementById("share-toggle");
+  const shareMenu = document.getElementById("share-menu");
+  const shareCopy = document.getElementById("share-copy");
+  const discordLink = document.getElementById("discord-link");
   const waveformContext = waveform ? waveform.getContext("2d") : null;
 
   let audioContext = null;
@@ -40,6 +44,59 @@
     youtube: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23 12.2s0-3.1-.4-4.5a2.9 2.9 0 0 0-2-2C18.9 5.3 12 5.3 12 5.3s-6.9 0-8.6.4a2.9 2.9 0 0 0-2 2C1 9.1 1 12.2 1 12.2s0 3.1.4 4.5a2.9 2.9 0 0 0 2 2c1.7.4 8.6.4 8.6.4s6.9 0 8.6-.4a2.9 2.9 0 0 0 2-2c.4-1.4.4-4.5.4-4.5zM9.8 15.5v-6.6l5.8 3.3z"/></svg>`,
   };
 
+
+  function setupShare() {
+    const pageUrl = window.location.href.split("#")[0];
+    const encodedUrl = encodeURIComponent(pageUrl);
+    const shareText = encodeURIComponent("Check out PHUNK CULT - The Vault");
+    const shareTargets = {
+      "share-facebook": `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      "share-x": `https://twitter.com/intent/tweet?text=${shareText}&url=${encodedUrl}`,
+      "share-whatsapp": `https://wa.me/?text=${shareText}%20${encodedUrl}`,
+      "share-telegram": `https://t.me/share/url?url=${encodedUrl}&text=${shareText}`,
+      "share-reddit": `https://www.reddit.com/submit?url=${encodedUrl}&title=${shareText}`,
+      "share-linkedin": `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+    };
+    Object.entries(shareTargets).forEach(([id, href]) => {
+      const link = document.getElementById(id);
+      if (link) link.href = href;
+    });
+
+    shareToggle?.addEventListener("click", () => {
+      const isOpening = shareMenu.classList.contains("hidden");
+      shareMenu.classList.toggle("hidden", !isOpening);
+      shareToggle.setAttribute("aria-expanded", String(isOpening));
+    });
+
+    shareCopy?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(pageUrl);
+        shareCopy.textContent = "Link copied!";
+      } catch (error) {
+        const field = document.createElement("textarea");
+        field.value = pageUrl;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        shareCopy.textContent = copied ? "Link copied!" : "Copy unavailable";
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".share-widget")) {
+        shareMenu.classList.add("hidden");
+        shareToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    if (config.discordInvite && discordLink) {
+      discordLink.href = config.discordInvite;
+    }
+  }
 
   function setupWaveform() {
     if (!waveform || !waveformContext || analyser) return;
