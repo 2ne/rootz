@@ -46,9 +46,53 @@ body {
 }
 
 .site-header {
+  position: relative;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   padding: 44px 16px 20px;
+}
+
+.logo-waveform {
+  display: block;
+  width: 190px;
+  max-width: min(60vw, 190px);
+  height: 30px;
+  margin-top: 12px;
+  color: #000;
+}
+
+.site-header .social-links {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  gap: 18px;
+  align-items: center;
+}
+
+.site-header .social-links a {
+  padding: 4px;
+  background: transparent;
+  color: #000;
+  border-radius: 0;
+}
+
+.site-header .social-links a:hover {
+  transform: translateY(-2px);
+  opacity: 0.7;
+}
+
+.site-header .social-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: transparent;
+  color: #000;
+}
+
+.site-header .social-icon svg {
+  width: 22px;
+  height: 22px;
 }
 
 .avatar {
@@ -60,7 +104,7 @@ body {
 }
 
 .page {
-  width: min(660px, calc(100% - 32px));
+  width: min(726px, calc(100% - 32px));
   margin: 0 auto;
   padding-bottom: 48px;
 }
@@ -540,7 +584,24 @@ body {
 /* —— Mobile —— */
 @media (max-width: 640px) {
   .site-header {
-    padding-top: 32px;
+    padding-top: 56px;
+  }
+
+  .site-header .social-links {
+    top: 14px;
+    left: 12px;
+    gap: 14px;
+  }
+
+  .site-header .social-icon,
+  .site-header .social-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .logo-waveform {
+    height: 26px;
+    margin-top: 10px;
   }
 
   .avatar {
