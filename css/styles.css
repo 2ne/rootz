@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Rafaella";
-  src: url("../assets/rafaella.woff2") format("woff2");
+  src: url("/assets/rafaella.woff2?v=20261204-2110") format("woff2"), url("../assets/rafaella.woff2?v=20261204-2110") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -422,7 +422,7 @@ body::before {
 }
 
 #connect-heading {
-  font-family: "Rafaella", cursive;
+  font-family: "Rafaella", cursive !important;
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0;
