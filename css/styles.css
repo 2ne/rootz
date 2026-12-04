@@ -141,14 +141,6 @@ body::before {
   text-transform: uppercase;
 }
 
-.site-brand img {
-  display: block;
-  width: 112px;
-  height: 42px;
-  object-fit: contain;
-  object-position: left center;
-}
-
 .site-header .social-links a {
   padding: 4px;
   background: transparent;
@@ -568,10 +560,14 @@ body::before {
   width: 32px;
   height: 32px;
   flex: 0 0 32px;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #000;
-  transition: background 0.18s ease, transform 0.18s ease;
+  transition: transform 0.18s ease;
+}
+
+.discord-icon img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
 }
 
 .discord-link:hover,
@@ -581,7 +577,6 @@ body::before {
 
 .discord-link:hover .discord-icon,
 .discord-link:focus-visible .discord-icon {
-  background: var(--accent-hot);
   transform: translateY(-1px);
 }
 
@@ -896,11 +891,6 @@ body::before {
     top: 10px;
     left: 12px;
     font-size: 19px;
-  }
-
-  .site-brand img {
-    width: 92px;
-    height: 36px;
   }
 
   .site-header .social-icon,
