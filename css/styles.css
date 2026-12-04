@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Rafaella";
+  src: url("../assets/rafaella.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #142a25;
   --bar: #10221e;
@@ -411,6 +419,13 @@ body::before {
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.02em;
+}
+
+#connect-heading {
+  font-family: "Rafaella", cursive;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .section-lede {
