@@ -311,10 +311,11 @@ body::before {
 
 .connect-section h2 {
   margin: 0 0 8px;
-  font-family: var(--font);
+  font-family: "Nunito", var(--font);
   font-size: clamp(38px, 6vw, 54px);
   line-height: 1.1;
-  font-weight: 700;
+  font-weight: 800;
+  font-style: normal;
   color: #fffde0;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -322,9 +323,10 @@ body::before {
 
 .section-lede {
   margin: 0 0 20px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
+  color: #fffde0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.55;
   text-align: center;
 }
 
