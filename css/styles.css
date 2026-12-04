@@ -92,7 +92,7 @@ body::before {
   left: 24px;
   margin: 0;
   color: #fffde0;
-  font-family: var(--font);
+  font-family: "Nunito", var(--font);
   font-size: 22px;
   font-weight: 800;
   font-style: italic;
