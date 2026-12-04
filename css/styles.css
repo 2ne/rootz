@@ -152,10 +152,21 @@ body::before {
   gap: 16px;
   padding: 0 24px env(safe-area-inset-bottom) 16px;
   background-color: var(--bar);
-  background-image: url("../assets/barbg.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+}
+
+.player::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("../assets/barbg.png") center / cover no-repeat;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.player > * {
+  position: relative;
+  z-index: 1;
 }
 
 .seek { -webkit-appearance: none; appearance: none; position: absolute; left: 0; right: 0; top: -2px; width: 100%; height: 4px; margin: 0; background: linear-gradient(var(--accent), var(--accent)) 0 / var(--progress, 0%) 100% no-repeat, rgba(255, 255, 255, 0.06); cursor: pointer; outline: none; }
