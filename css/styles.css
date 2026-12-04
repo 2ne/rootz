@@ -141,6 +141,14 @@ body::before {
   text-transform: uppercase;
 }
 
+.site-brand img {
+  display: block;
+  width: 112px;
+  height: 42px;
+  object-fit: contain;
+  object-position: left center;
+}
+
 .site-header .social-links a {
   padding: 4px;
   background: transparent;
@@ -888,6 +896,11 @@ body::before {
     top: 10px;
     left: 12px;
     font-size: 19px;
+  }
+
+  .site-brand img {
+    width: 92px;
+    height: 36px;
   }
 
   .site-header .social-icon,
