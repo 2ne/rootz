@@ -191,11 +191,13 @@
     <script>
       (() => {
         const updateBackgroundBlur = () => {
-          const blur = Math.min(window.scrollY / 140, 3);
-          document.body.style.setProperty("--scroll-bg-blur", `${blur.toFixed(2)}px`);
+          const scrollTop = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
+          const blur = Math.min(scrollTop / 110, 4);
+          document.documentElement.style.setProperty("--scroll-bg-blur", `${blur.toFixed(2)}px`);
         };
         updateBackgroundBlur();
         window.addEventListener("scroll", updateBackgroundBlur, { passive: true });
+        document.addEventListener("scroll", updateBackgroundBlur, { passive: true, capture: true });
       })();
     </script>
     <script>
