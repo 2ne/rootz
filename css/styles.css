@@ -297,7 +297,7 @@ body::before {
 }
 
 .track-artist {
-  color: var(--text);
+  color: #777;
 }
 
 .col-duration,
@@ -553,6 +553,10 @@ body::before {
 
 .np-title {
   color: var(--accent);
+}
+
+.np-artist {
+  color: #777;
 }
 
 .player-controls {
