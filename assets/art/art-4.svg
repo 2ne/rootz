@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="g4" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FFD36A"/>
+      <stop offset="70%" stop-color="#F5A623"/>
+      <stop offset="100%" stop-color="#8B4513"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#g4)"/>
+  <text x="100" y="108" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="42" fill="#0B1B17" opacity="0.85">BPM</text>
+</svg>
