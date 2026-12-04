@@ -21,6 +21,12 @@
   const iconPause = document.getElementById("icon-pause");
   const contactForm = document.getElementById("contact-form");
   const socialLinks = document.getElementById("social-links");
+  const waveform = document.getElementById("logo-waveform");
+  const waveformContext = waveform ? waveform.getContext("2d") : null;
+
+  let audioContext = null;
+  let analyser = null;
+  let waveformFrame = null;
 
   let index = 0;
   let shuffle = false;
@@ -33,6 +39,66 @@
     spotify: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.6 14.4a.75.75 0 0 1-1.03.25c-2.82-1.73-6.38-2.12-10.56-1.16a.75.75 0 1 1-.33-1.46c4.55-1.04 8.5-.59 11.67 1.35a.75.75 0 0 1 .25 1.02zm1.23-2.74a.9.9 0 0 1-1.24.3c-3.23-1.98-8.15-2.56-11.97-1.4a.9.9 0 1 1-.52-1.72c4.3-1.3 9.7-.66 13.43 1.62a.9.9 0 0 1 .3 1.2zm.1-2.86c-3.87-2.3-10.26-2.51-13.96-1.39a1.05 1.05 0 1 1-.61-2c4.25-1.3 11.3-1.05 15.78 1.6a1.05 1.05 0 1 1-1.21 1.79z"/></svg>`,
     youtube: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23 12.2s0-3.1-.4-4.5a2.9 2.9 0 0 0-2-2C18.9 5.3 12 5.3 12 5.3s-6.9 0-8.6.4a2.9 2.9 0 0 0-2 2C1 9.1 1 12.2 1 12.2s0 3.1.4 4.5a2.9 2.9 0 0 0 2 2c1.7.4 8.6.4 8.6.4s6.9 0 8.6-.4a2.9 2.9 0 0 0 2-2c.4-1.4.4-4.5.4-4.5zM9.8 15.5v-6.6l5.8 3.3z"/></svg>`,
   };
+
+
+  function setupWaveform() {
+    if (!waveform || !waveformContext || analyser) return;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    try {
+      audioContext = new AudioContextClass();
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 128;
+      analyser.smoothingTimeConstant = 0.82;
+      const source = audioContext.createMediaElementSource(audio);
+      source.connect(analyser);
+      analyser.connect(audioContext.destination);
+    } catch (error) {
+      analyser = null;
+    }
+  }
+
+  function drawWaveform() {
+    if (!waveform || !waveformContext) return;
+    const width = Math.max(1, Math.floor(waveform.clientWidth * window.devicePixelRatio));
+    const height = Math.max(1, Math.floor(waveform.clientHeight * window.devicePixelRatio));
+    if (waveform.width !== width || waveform.height !== height) {
+      waveform.width = width;
+      waveform.height = height;
+    }
+    const ctx = waveformContext;
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "#000";
+    const bars = 48;
+    const barWidth = Math.max(1, width / (bars * 1.8));
+    const gap = (width - bars * barWidth) / (bars - 1);
+    const data = analyser ? new Uint8Array(analyser.frequencyBinCount) : null;
+    if (data) analyser.getByteFrequencyData(data);
+    for (let i = 0; i < bars; i++) {
+      const sample = data ? data[Math.floor(i * data.length / bars)] / 255 : 0;
+      const idle = 0.07 + Math.abs(Math.sin(i * 0.55)) * 0.05;
+      const barHeight = Math.max(2, (idle + sample * 0.9) * height);
+      const x = i * (barWidth + gap);
+      ctx.fillRect(x, (height - barHeight) / 2, barWidth, barHeight);
+    }
+    waveformFrame = window.requestAnimationFrame(drawWaveform);
+  }
+
+  function startWaveform() {
+    setupWaveform();
+    if (audioContext && audioContext.state === "suspended") audioContext.resume();
+    if (waveformFrame === null) drawWaveform();
+  }
+
+  function stopWaveform() {
+    if (waveformFrame !== null) {
+      window.cancelAnimationFrame(waveformFrame);
+      waveformFrame = null;
+    }
+    if (waveform && waveformContext) {
+      waveformContext.clearRect(0, 0, waveform.width, waveform.height);
+    }
+  }
 
   function formatTime(seconds) {
     if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -77,9 +143,8 @@
         const icon = socialIcons[item.icon] || socialIcons.instagram;
         return `
           <li>
-            <a href="${item.href}" target="_blank" rel="noopener noreferrer">
+            <a href="${item.href}" target="_blank" rel="noopener noreferrer" aria-label="${item.label}" title="${item.label}">
               <span class="social-icon">${icon}</span>
-              <span class="social-label">${item.label}</span>
             </a>
           </li>
         `;
@@ -228,8 +293,14 @@
     timeTotal.textContent = formatTime(audio.duration);
   });
 
-  audio.addEventListener("play", () => setPlayingUI(true));
-  audio.addEventListener("pause", () => setPlayingUI(false));
+  audio.addEventListener("play", () => {
+    setPlayingUI(true);
+    startWaveform();
+  });
+  audio.addEventListener("pause", () => {
+    setPlayingUI(false);
+    stopWaveform();
+  });
   audio.addEventListener("ended", () => {
     if (repeat) return;
     if (shuffle || index < tracks.length - 1) {
@@ -248,6 +319,7 @@
 
   renderTracks();
   renderSocials();
+  drawWaveform();
   audio.volume = Number(volume.value);
   if (tracks.length) loadTrack(0);
 })();
