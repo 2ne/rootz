@@ -123,9 +123,9 @@ body::before {
 .social-icon { width: 32px; height: 32px; border-radius: 6px; display: grid; place-items: center; background: var(--accent); color: #000; }
 .corner-link-wrap, .share-widget { position: fixed; z-index: 19; bottom: calc(var(--player-h) + 16px); }
 .corner-link-wrap { left: 24px; }
-.discord-link { display: inline-flex; align-items: center; gap: 9px; color: #fffde0; font-family: "Nunito", var(--font); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-decoration: none; transition: color 0.18s ease, transform 0.18s ease; }
-.discord-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; transition: transform 0.18s ease; }
-.discord-icon img { display: block; width: 32px; height: 32px; object-fit: contain; }
+.discord-link { display: inline-flex; align-items: center; gap: 12px; color: #fffde0; font-family: "Nunito", var(--font); font-size: 16px; font-weight: 800; letter-spacing: 0.08em; text-decoration: none; transition: color 0.18s ease, transform 0.18s ease; }
+.discord-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; transition: transform 0.18s ease; }
+.discord-icon img { display: block; width: 44px; height: 44px; object-fit: contain; }
 .discord-link:hover, .discord-link:focus-visible { color: var(--accent); }
 .discord-link:hover .discord-icon, .discord-link:focus-visible .discord-icon { transform: translateY(-1px); }
 .share-widget { right: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
