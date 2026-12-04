@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Nunito:ital,wght@0,800;1,800&family=Kaushan+Script&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261204-john-moo-rainbow-exits-screen" />
+    <link rel="stylesheet" href="css/styles.css?v=20261204-scroll-blur" />
     <link rel="icon" href="./assets/eyes.png" type="image/png" />
     <link rel="shortcut icon" href="./assets/eyes.png" type="image/png" />
     <link rel="apple-touch-icon" href="./assets/eyes.png" />
@@ -188,6 +188,16 @@
 
     <script src="js/tracks.js?v=20261204-1540"></script>
     <script src="js/app.js?v=20261204-1620"></script>
+    <script>
+      (() => {
+        const updateBackgroundBlur = () => {
+          const blur = Math.min(window.scrollY / 140, 3);
+          document.body.style.setProperty("--scroll-bg-blur", `${blur.toFixed(2)}px`);
+        };
+        updateBackgroundBlur();
+        window.addEventListener("scroll", updateBackgroundBlur, { passive: true });
+      })();
+    </script>
     <script>
       (() => {
         const avatar = document.querySelector(".avatar");
