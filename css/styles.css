@@ -68,16 +68,46 @@ body::before {
   padding: 44px 16px 20px;
 }
 
+.waveform-wrap {
+  position: relative;
+  width: min(900px, calc(100vw - 32px));
+  margin-top: 14px;
+}
+
 .logo-waveform {
   display: block;
-  width: min(900px, calc(100vw - 32px));
+  width: 100%;
   max-width: none;
   height: 48px;
-  margin-top: 14px;
   overflow: visible;
   cursor: pointer;
   touch-action: none;
   outline: none;
+}
+
+.waveform-tooltip {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  z-index: 2;
+  padding: 4px 7px;
+  border: 1px solid rgba(253, 181, 21, 0.35);
+  border-radius: 5px;
+  background: #000;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 3px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.waveform-tooltip.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .logo-waveform:focus-visible {
@@ -811,10 +841,13 @@ body::before {
     height: 20px;
   }
 
-  .logo-waveform {
+  .waveform-wrap {
     width: calc(100vw - 20px);
-    height: 38px;
     margin-top: 12px;
+  }
+
+  .logo-waveform {
+    height: 38px;
   }
 
   .avatar {
