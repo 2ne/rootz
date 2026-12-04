@@ -60,26 +60,45 @@
 
   function drawWaveform() {
     if (!waveform || !waveformContext) return;
-    const width = Math.max(1, Math.floor(waveform.clientWidth * window.devicePixelRatio));
-    const height = Math.max(1, Math.floor(waveform.clientHeight * window.devicePixelRatio));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.max(1, Math.floor(waveform.clientWidth * dpr));
+    const height = Math.max(1, Math.floor(waveform.clientHeight * dpr));
     if (waveform.width !== width || waveform.height !== height) {
       waveform.width = width;
       waveform.height = height;
     }
     const ctx = waveformContext;
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = "#000";
-    const bars = 48;
-    const barWidth = Math.max(1, width / (bars * 1.8));
-    const gap = (width - bars * barWidth) / (bars - 1);
+    const bars = Math.max(72, Math.floor(waveform.clientWidth / 4));
+    const gap = Math.max(1.5 * dpr, width / (bars * 5));
+    const barWidth = Math.max(1, (width - gap * (bars - 1)) / bars);
     const data = analyser ? new Uint8Array(analyser.frequencyBinCount) : null;
     if (data) analyser.getByteFrequencyData(data);
+    const mid = height / 2;
+    const maxBar = height * 0.46;
+    const time = performance.now() * 0.001;
     for (let i = 0; i < bars; i++) {
+      const position = i / Math.max(1, bars - 1);
+      const envelope = 0.18 + 0.82 * Math.pow(Math.sin(Math.PI * position), 0.72);
+      const organic = 0.22
+        + Math.abs(Math.sin(i * 1.71)) * 0.34
+        + Math.abs(Math.sin(i * 0.43 + 1.2)) * 0.24
+        + Math.abs(Math.sin(i * 0.13 + 2.1)) * 0.12;
       const sample = data ? data[Math.floor(i * data.length / bars)] / 255 : 0;
-      const idle = 0.07 + Math.abs(Math.sin(i * 0.55)) * 0.05;
-      const barHeight = Math.max(2, (idle + sample * 0.9) * height);
+      const pulse = analyser ? sample * 0.48 : 0.025 * Math.sin(time * 1.4 + i * 0.22);
+      const amplitude = Math.min(1, (organic + pulse) * envelope);
+      const barHeight = Math.max(2 * dpr, amplitude * maxBar);
       const x = i * (barWidth + gap);
-      ctx.fillRect(x, (height - barHeight) / 2, barWidth, barHeight);
+      const y = mid - barHeight;
+      const radius = Math.min(barWidth / 2, 3 * dpr);
+      ctx.fillStyle = "#fdb515";
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(x, y, barWidth, barHeight * 2, radius);
+      } else {
+        ctx.rect(x, y, barWidth, barHeight * 2);
+      }
+      ctx.fill();
     }
     waveformFrame = window.requestAnimationFrame(drawWaveform);
   }
