@@ -67,6 +67,8 @@ body::before {
 .site-header .social-links { position: fixed; z-index: 15; top: 22px; right: 24px; left: auto; gap: 18px; align-items: center; }
 .site-brand { position: fixed; z-index: 15; top: 22px; left: 24px; display: block; width: 190px; line-height: 0; }
 .site-brand img { display: block; width: 100%; height: auto; opacity: 1; visibility: visible; }
+.site-brand:hover img, .site-brand:focus-visible img { animation: brand-rainbow 2s linear infinite; }
+@keyframes brand-rainbow { to { filter: hue-rotate(360deg) saturate(1.8); } }
 .site-header .social-links a { padding: 4px; background: transparent; color: #fffde0; border-radius: 0; transition: color 0.18s ease, transform 0.18s ease; }
 .site-header .social-links a:hover, .site-header .social-links a:focus-visible { color: var(--accent); transform: translateY(-2px); opacity: 1; }
 .site-header .social-icon { width: 22px; height: 22px; border-radius: 0; background: transparent; color: inherit; transition: color 0.18s ease; }
@@ -197,7 +199,7 @@ body::before {
 .volume::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
 .volume::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--accent); }
 .hidden { display: none !important; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 /* —— Mobile —— */
 @media (max-width: 640px) {
