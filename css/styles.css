@@ -518,18 +518,39 @@ body::before {
 }
 
 .discord-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   color: #fffde0;
   font-family: "Nunito", var(--font);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-decoration: none;
-  transition: color 0.18s ease;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.discord-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #000;
+  transition: background 0.18s ease, transform 0.18s ease;
 }
 
 .discord-link:hover,
 .discord-link:focus-visible {
   color: var(--accent);
+}
+
+.discord-link:hover .discord-icon,
+.discord-link:focus-visible .discord-icon {
+  background: var(--accent-hot);
+  transform: translateY(-1px);
 }
 
 .share-widget {
@@ -546,10 +567,10 @@ body::before {
   width: 42px;
   height: 42px;
   padding: 0;
-  border: 1px solid rgba(255, 253, 224, 0.22);
+  border: 1px solid var(--accent);
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.82);
-  color: #fffde0;
+  background: var(--accent);
+  color: #000;
   cursor: pointer;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
   backdrop-filter: blur(8px);
@@ -564,9 +585,9 @@ body::before {
 .share-toggle:hover,
 .share-toggle:focus-visible,
 .share-toggle[aria-expanded="true"] {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: #000;
+  color: #000;
+  border-color: var(--accent-hot);
+  background: var(--accent-hot);
   transform: translateY(-2px);
 }
 
