@@ -106,11 +106,14 @@ body::before {
   background: transparent;
   color: #fffde0;
   border-radius: 0;
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
-.site-header .social-links a:hover {
+.site-header .social-links a:hover,
+.site-header .social-links a:focus-visible {
+  color: var(--accent);
   transform: translateY(-2px);
-  opacity: 0.7;
+  opacity: 1;
 }
 
 .site-header .social-icon {
@@ -118,7 +121,8 @@ body::before {
   height: 22px;
   border-radius: 0;
   background: transparent;
-  color: #fffde0;
+  color: inherit;
+  transition: color 0.18s ease;
 }
 
 .site-header .social-icon svg {
