@@ -97,16 +97,16 @@ body::before {
   position: fixed;
   z-index: 1000;
   top: 42%;
-  left: 0;
-  width: 100%;
+  left: -160px;
+  width: 140px;
   height: 100px;
   pointer-events: none;
-  animation: nyan-fly-across 3.2s linear forwards;
+  animation: nyan-fly-across 4.6s linear forwards;
 }
 .nyan-flight img {
   position: absolute;
   top: 20px;
-  left: -150px;
+  left: 0;
   width: 140px;
   height: 84px;
   object-fit: contain;
@@ -123,7 +123,7 @@ body::before {
 }
 .nyan-message {
   position: absolute;
-  top: -8px;
+  top: -18px;
   left: 50%;
   padding: 7px 13px;
   border: 1px solid var(--accent);
@@ -139,7 +139,7 @@ body::before {
 }
 @keyframes nyan-fly-across {
   from { transform: translateX(0); }
-  to { transform: translateX(calc(100vw + 180px)); }
+  to { transform: translateX(calc(100vw + 320px)); }
 }
 @keyframes nyan-message-pop {
   from { opacity: 0; translate: 0 8px; }
