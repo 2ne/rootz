@@ -43,6 +43,16 @@ window.ROOTS_TRACKS = [
     src: "assets/music/demo.mp3",
     art: "assets/art/art-4.svg",
   },
+  {
+    id: "control-transmission",
+    title: "Control Transmission",
+    artist: "Strange Soul",
+    duration: "00:10",
+    bpm: "N/A",
+    key: "N/A",
+    src: "assets/music/control-transmission.mp3",
+    art: "assets/art/art-4.svg",
+  },
 ];
 
 /** Social links + contact form target — update before going live */
