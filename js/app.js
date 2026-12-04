@@ -148,7 +148,8 @@
       const x = i * (barWidth + gap);
       const y = mid - barHeight;
       const radius = Math.min(barWidth / 2, 3 * dpr);
-      ctx.fillStyle = "#fdb515";
+      const progress = audio.duration ? audio.currentTime / audio.duration : 0;
+      ctx.fillStyle = position <= progress ? "#fdb515" : "rgba(253, 181, 21, 0.28)";
       ctx.beginPath();
       if (ctx.roundRect) {
         ctx.roundRect(x, y, barWidth, barHeight * 2, radius);
@@ -158,6 +159,44 @@
       ctx.fill();
     }
     waveformFrame = window.requestAnimationFrame(drawWaveform);
+  }
+
+  function seekFromWaveform(event) {
+    if (!waveform || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const bounds = waveform.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    audio.currentTime = ratio * audio.duration;
+    waveform.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+    if (audio.paused) drawWaveform();
+  }
+
+  if (waveform) {
+    waveform.setAttribute("role", "slider");
+    waveform.setAttribute("aria-label", "Seek through the currently playing track");
+    waveform.setAttribute("aria-valuemin", "0");
+    waveform.setAttribute("aria-valuemax", "100");
+    waveform.setAttribute("aria-valuenow", "0");
+    waveform.setAttribute("tabindex", "0");
+    waveform.addEventListener("pointerdown", (event) => {
+      if (!audio.duration) return;
+      waveform.setPointerCapture(event.pointerId);
+      seekFromWaveform(event);
+    });
+    waveform.addEventListener("pointermove", (event) => {
+      if (event.buttons === 1 && audio.duration) seekFromWaveform(event);
+    });
+    waveform.addEventListener("keydown", (event) => {
+      if (!audio.duration) return;
+      const step = event.shiftKey ? 10 : 5;
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        audio.currentTime = Math.max(0, Math.min(audio.duration,
+          audio.currentTime + (event.key === "ArrowRight" ? step : -step)));
+      } else if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        audio.currentTime = event.key === "Home" ? 0 : audio.duration;
+      }
+    });
   }
 
   function startWaveform() {
@@ -362,6 +401,7 @@
     if (!audio.duration || seeking) return;
     seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
     seek.style.setProperty("--progress", `${(audio.currentTime / audio.duration) * 100}%`);
+    if (waveform) waveform.setAttribute("aria-valuenow", String(Math.round((audio.currentTime / audio.duration) * 100)));
     timeCurrent.textContent = formatTime(audio.currentTime);
   });
 
