@@ -77,7 +77,8 @@ body::before {
   background-size: 200% 100%;
   -webkit-mask: url("https://raw.githubusercontent.com/2ne/rootz/main/assets/pc.png") center / 100% 100% no-repeat;
   mask: url("https://raw.githubusercontent.com/2ne/rootz/main/assets/pc.png") center / 100% 100% no-repeat;
-  mix-blend-mode: color;
+  mix-blend-mode: normal;
+  mask-mode: alpha;
 }
 .site-brand:hover::after, .site-brand:focus-visible::after {
   opacity: 1;
