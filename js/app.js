@@ -120,11 +120,13 @@
           >
             <div class="col-play play-cell" role="cell">
               <button type="button" class="row-play" data-play-index="${i}" aria-label="Play ${track.title}">
-                <svg class="i-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
-                <svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                <img class="row-art" src="${track.art}" alt="" loading="lazy" />
+                <span class="row-play-icon" aria-hidden="true">
+                  <svg class="i-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                </span>
               </button>
             </div>
-            <img class="track-art" src="${track.art}" alt="${track.title} cover art" loading="lazy" />
             <div class="col-title" role="cell">
               <div class="track-title">${track.title}</div>
               <div class="track-artist">${track.artist}</div>
