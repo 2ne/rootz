@@ -24,6 +24,11 @@ body {
   font-weight: 600;
   color: var(--text);
   background-color: var(--bg);
+  background-image: url("../assets/page-background.webp");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -137,7 +142,7 @@ body {
 .track-head,
 .track-row {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 72px 64px 56px;
+  grid-template-columns: 44px 56px minmax(0, 1fr) 72px 64px 56px;
   align-items: center;
   column-gap: 18px;
 }
@@ -648,7 +653,7 @@ body {
 
   .track-head,
   .track-row {
-    grid-template-columns: 42px minmax(0, 1fr) 42px 32px 28px;
+    grid-template-columns: 42px 44px minmax(0, 1fr) 42px 32px 28px;
     column-gap: 8px;
   }
 
