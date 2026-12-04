@@ -55,8 +55,8 @@ body {
 
 .logo-waveform {
   display: block;
-  width: 190px;
-  max-width: min(60vw, 190px);
+  width: min(726px, calc(100vw - 32px));
+  max-width: none;
   height: 30px;
   margin-top: 12px;
   color: #000;
@@ -73,7 +73,7 @@ body {
 .site-header .social-links a {
   padding: 4px;
   background: transparent;
-  color: #000;
+  color: #fffde0;
   border-radius: 0;
 }
 
@@ -87,7 +87,7 @@ body {
   height: 22px;
   border-radius: 0;
   background: transparent;
-  color: #000;
+  color: #fffde0;
 }
 
 .site-header .social-icon svg {
@@ -600,6 +600,7 @@ body {
   }
 
   .logo-waveform {
+    width: calc(100vw - 20px);
     height: 26px;
     margin-top: 10px;
   }
