@@ -169,7 +169,7 @@ body::before {
   align-items: center;
   gap: 16px;
   padding: 0 24px env(safe-area-inset-bottom) 16px;
-  background-color: var(--bar);
+  background-color: #000;
 }
 
 .player::before {
@@ -177,8 +177,8 @@ body::before {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: url("../assets/barbg.png") center / cover no-repeat;
-  opacity: 0.4;
+  background: none;
+  opacity: 0;
   pointer-events: none;
 }
 
