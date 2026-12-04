@@ -114,7 +114,7 @@ body::before {
   position: absolute;
   top: 53px;
   right: calc(100% - 28px);
-  width: calc(100vw + 28px);
+  width: calc(100vw + 188px);
   height: 16px;
   border-radius: 999px;
   background: linear-gradient(to bottom, #ff3434 0 16.66%, #ffad28 16.66% 33.33%, #fff044 33.33% 50%, #45dc62 50% 66.66%, #36bfff 66.66% 83.33%, #a64cff 83.33% 100%);
