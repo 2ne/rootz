@@ -28,6 +28,10 @@
         width="120"
         height="120"
         alt="Strange Soul"
+        role="button"
+        tabindex="0"
+        aria-label="Strange Soul — click four times for a surprise"
+        title="Psst... try clicking me"
       />
       <p class="avatar-tagline">LOOPS FROM THE PHUNK VAULT</p>
       <div class="waveform-wrap">
@@ -184,5 +188,38 @@
 
     <script src="js/tracks.js?v=20261204-1540"></script>
     <script src="js/app.js?v=20261204-1620"></script>
+    <script>
+      (() => {
+        const avatar = document.querySelector(".avatar");
+        if (!avatar) return;
+        let clicks = 0;
+        let resetTimer;
+        const launchNyan = () => {
+          const flight = document.createElement("div");
+          flight.className = "nyan-flight";
+          flight.setAttribute("aria-hidden", "true");
+          flight.innerHTML = '<span class="nyan-message">NYAN PHUNK!</span><span class="nyan-rainbow"></span><img src="assets/nyan-cat.svg" alt="">';
+          document.body.appendChild(flight);
+          flight.addEventListener("animationend", () => flight.remove(), { once: true });
+        };
+        const countClick = () => {
+          clicks += 1;
+          clearTimeout(resetTimer);
+          if (clicks >= 4) {
+            clicks = 0;
+            launchNyan();
+          } else {
+            resetTimer = setTimeout(() => { clicks = 0; }, 1800);
+          }
+        };
+        avatar.addEventListener("click", countClick);
+        avatar.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            countClick();
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
