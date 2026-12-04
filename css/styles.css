@@ -213,7 +213,7 @@ body::before {
 }
 
 .track-row.is-active {
-  box-shadow: inset 0 0 0 1px rgba(253, 181, 21, 0.45);
+  box-shadow: none;
 }
 
 .lbl-short {
