@@ -77,10 +77,12 @@ body {
   left: 24px;
   margin: 0;
   color: #fffde0;
-  font-family: "Kaushan Script", Georgia, serif;
+  font-family: var(--font);
   font-size: 34px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .site-header .social-links a {
@@ -263,13 +265,13 @@ body {
 
 .connect-section h2 {
   margin: 0 0 8px;
-  font-family: "Kaushan Script", Georgia, serif;
+  font-family: var(--font);
   font-size: clamp(38px, 6vw, 54px);
   line-height: 1.1;
-  font-weight: 400;
+  font-weight: 700;
   color: #fffde0;
-  text-transform: none;
-  letter-spacing: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .section-lede {
