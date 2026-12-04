@@ -11,7 +11,7 @@ window.ROOTS_TRACKS = [
       bpm: 168,
       key: "N/A",
       src: "assets/music/FLY - 168 BPM.mp3?v=20261204-1240",
-      art: "assets/art/phunk-cult-cover.webp",
+      art: "assets/art/1.jpg",
     },
   {
       id: "fly2",
@@ -21,7 +21,7 @@ window.ROOTS_TRACKS = [
       bpm: 168,
       key: "N/A",
       src: "assets/music/FLY - 168 BPM.mp3?v=20261204-1230",
-      art: "assets/art/phunk-cult-cover.webp",
+      art: "assets/art/1.jpg",
     },
   {
       id: "fly3",
@@ -31,7 +31,7 @@ window.ROOTS_TRACKS = [
       bpm: 168,
       key: "N/A",
       src: "assets/music/FLY - 168 BPM.mp3?v=20261204-1230",
-      art: "assets/art/phunk-cult-cover.webp",
+      art: "assets/art/1.jpg",
     },
   {
       id: "fly4",
@@ -41,7 +41,7 @@ window.ROOTS_TRACKS = [
       bpm: 168,
       key: "N/A",
       src: "assets/music/FLY - 168 BPM.mp3?v=20261204-1230",
-      art: "assets/art/phunk-cult-cover.webp",
+      art: "assets/art/1.jpg",
     },
   {
       id: "fly5",
@@ -51,7 +51,7 @@ window.ROOTS_TRACKS = [
       bpm: 168,
       key: "N/A",
       src: "assets/music/FLY - 168 BPM.mp3?v=20261204-1230",
-      art: "assets/art/phunk-cult-cover.webp",
+      art: "assets/art/1.jpg",
     }
 ];
 
