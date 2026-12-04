@@ -110,13 +110,9 @@
   }
 
   function stopWaveform() {
-    if (waveformFrame !== null) {
-      window.cancelAnimationFrame(waveformFrame);
-      waveformFrame = null;
-    }
-    if (waveform && waveformContext) {
-      waveformContext.clearRect(0, 0, waveform.width, waveform.height);
-    }
+    // Keep the waveform animation running while paused so its idle shape stays visible.
+    // With no audio playing, the renderer naturally falls back to its subtle idle motion.
+    if (waveformFrame === null) drawWaveform();
   }
 
   function formatTime(seconds) {
