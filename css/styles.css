@@ -45,10 +45,6 @@ body::before {
   background-position: center center;
   background-size: cover;
   background-attachment: fixed;
-  filter: blur(var(--scroll-bg-blur, 0px));
-  transform: scale(1.025);
-  transition: filter 220ms ease-out;
-  will-change: filter;
 }
 
 .bg-grain {
