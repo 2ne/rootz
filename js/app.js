@@ -204,6 +204,7 @@
               <div class="track-artist">${track.artist}</div>
             </div>
             <div class="col-duration" role="cell">${track.duration}</div>
+            <div class="col-genre" role="cell">${track.genre || "WEST COAST"}</div>
             <div class="col-bpm" role="cell">${track.bpm}</div>
             <div class="col-key" role="cell">${track.key}</div>
           </div>
