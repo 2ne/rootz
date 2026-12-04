@@ -44,19 +44,18 @@
   function renderTracks() {
     trackList.innerHTML = tracks
       .map((track, i) => {
-        const meta = `${track.duration}\n${track.bpm} BPM · ${track.key}`;
         return `
           <div
             class="track-row${i === index ? " is-active" : ""}"
             role="row"
             tabindex="0"
             data-index="${i}"
-            data-meta="${meta}"
             aria-label="${track.title} by ${track.artist}"
           >
             <div class="col-play play-cell" role="cell">
               <button type="button" class="row-play" data-play-index="${i}" aria-label="Play ${track.title}">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="i-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+                <svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
               </button>
             </div>
             <div class="col-title" role="cell">
@@ -92,6 +91,9 @@
     iconPlay.classList.toggle("hidden", isPlaying);
     iconPause.classList.toggle("hidden", !isPlaying);
     btnPlay.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+    document.querySelectorAll(".track-row").forEach((row) => {
+      row.classList.toggle("is-playing", isPlaying && Number(row.dataset.index) === index);
+    });
   }
 
   function updateNowPlaying() {
@@ -114,6 +116,7 @@
     updateNowPlaying();
     timeCurrent.textContent = "0:00";
     seek.value = 0;
+    seek.style.setProperty("--progress", "0%");
     if (autoplay) {
       audio.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
     } else {
@@ -217,6 +220,7 @@
   audio.addEventListener("timeupdate", () => {
     if (!audio.duration || seeking) return;
     seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+    seek.style.setProperty("--progress", `${(audio.currentTime / audio.duration) * 100}%`);
     timeCurrent.textContent = formatTime(audio.currentTime);
   });
 
@@ -233,6 +237,7 @@
     } else {
       setPlayingUI(false);
       seek.value = 0;
+    seek.style.setProperty("--progress", "0%");
       timeCurrent.textContent = "0:00";
     }
   });
