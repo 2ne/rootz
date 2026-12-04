@@ -98,11 +98,9 @@ body::before {
   z-index: 1000;
   top: 42%;
   left: 0;
-  transform: translate3d(-100%, 0, 0);
   width: 160px;
   height: 100px;
   pointer-events: none;
-  animation: nyan-fly-across 5.5s linear forwards;
 }
 .nyan-flight img {
   position: absolute;
@@ -138,16 +136,11 @@ body::before {
   transform: translateX(-50%);
   animation: nyan-message-pop 0.35s ease-out both;
 }
-@keyframes nyan-fly-across {
-  from { transform: translate3d(-100%, 0, 0); }
-  to { transform: translate3d(100vw, 0, 0); }
-}
 @keyframes nyan-message-pop {
   from { opacity: 0; translate: 0 8px; }
   to { opacity: 1; translate: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nyan-flight { animation-duration: 1ms; }
   .nyan-message { animation: none; }
 }
 .avatar-tagline { margin: 10px 0 0; color: #fffde0; font-family: "Nunito", var(--font); font-size: 12px; font-weight: 800; line-height: 1.2; letter-spacing: 0.12em; text-align: center; text-transform: uppercase; }
