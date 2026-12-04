@@ -259,6 +259,14 @@
             <div class="col-genre" role="cell">${track.genre || "WEST COAST"}</div>
             <div class="col-bpm" role="cell">${track.bpm}</div>
             <div class="col-key" role="cell">${track.key}</div>
+            <div class="col-download" role="cell">
+              <a class="track-download" href="${track.src}" download="${String(track.title || "track").replace(/[^a-z0-9-_]+/gi, "-").replace(/^-|-$/g, "") || "track"} - ${String(track.artist || "artist").replace(/[^a-z0-9-_]+/gi, "-").replace(/^-|-$/g, "") || "artist"}.mp3" aria-label="Download ${track.title} by ${track.artist}" title="Download track">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <path d="m7 10 5 5 5-5M12 15V3"/>
+                </svg>
+              </a>
+            </div>
           </div>
         `;
       })
@@ -337,6 +345,7 @@
   }
 
   trackList.addEventListener("click", (event) => {
+    if (event.target.closest(".track-download")) return;
     const playBtn = event.target.closest("[data-play-index]");
     const row = event.target.closest(".track-row");
     if (playBtn) {
@@ -355,6 +364,7 @@
   });
 
   trackList.addEventListener("keydown", (event) => {
+    if (event.target.closest(".track-download, button")) return;
     if (event.key !== "Enter" && event.key !== " ") return;
     const row = event.target.closest(".track-row");
     if (!row) return;
