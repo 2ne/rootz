@@ -422,12 +422,18 @@ body::before {
 }
 
 #connect-heading {
-  font-family: "Rafaella", cursive !important;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: -0.075em;
-  word-spacing: -0.28em;
-  white-space: nowrap;
+  margin: 0 0 8px;
+  line-height: 1;
+  text-align: center;
+}
+
+.contact-heading-image {
+  display: block;
+  width: clamp(160px, 25vw, 240px);
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
 }
 
 .section-lede {
