@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Nunito:ital,wght@0,800;1,800&family=Kaushan+Script&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261204-john-moo-viewport" />
+    <link rel="stylesheet" href="css/styles.css?v=20261204-john-moo-measured-flight" />
     <link rel="icon" href="./assets/eyes.png" type="image/png" />
     <link rel="shortcut icon" href="./assets/eyes.png" type="image/png" />
     <link rel="apple-touch-icon" href="./assets/eyes.png" />
@@ -200,7 +200,15 @@
           flight.setAttribute("aria-hidden", "true");
           flight.innerHTML = '<span class="nyan-message">JOHN MOO</span><span class="nyan-rainbow"></span><img src="assets/nyan-cat.svg" alt="">';
           document.body.appendChild(flight);
-          flight.addEventListener("animationend", () => flight.remove(), { once: true });
+          // Animate from one viewport edge to the other using measured pixel positions.
+          const flightWidth = flight.getBoundingClientRect().width;
+          const viewportWidth = document.documentElement.clientWidth;
+          flight.style.left = `-${flightWidth}px`;
+          const travel = flight.animate(
+            [{ left: `-${flightWidth}px` }, { left: `${viewportWidth}px` }],
+            { duration: 5500, easing: "linear", fill: "forwards" }
+          );
+          travel.addEventListener("finish", () => flight.remove(), { once: true });
         };
         const countClick = () => {
           clicks += 1;
