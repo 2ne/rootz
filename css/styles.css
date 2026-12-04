@@ -128,7 +128,7 @@ body::before {
 .site-brand {
   position: fixed;
   z-index: 15;
-  top: 12px;
+  top: 22px;
   left: 24px;
   display: block;
   width: 190px;
@@ -891,7 +891,7 @@ body::before {
   }
 
   .site-brand {
-    top: 10px;
+    top: 14px;
     left: 12px;
     width: 156px;
   }
