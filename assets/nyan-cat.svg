@@ -1,9 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 22" shape-rendering="crispEdges">
-  <rect x="0" y="5" width="12" height="2" fill="#ff3b30"/><rect x="0" y="8" width="12" height="2" fill="#ff9f0a"/><rect x="0" y="11" width="12" height="2" fill="#ffd60a"/><rect x="0" y="14" width="12" height="2" fill="#34c759"/><rect x="0" y="17" width="12" height="2" fill="#0a84ff"/>
-  <rect x="12" y="4" width="15" height="14" fill="#f5b7c8"/><rect x="14" y="2" width="11" height="2" fill="#f5b7c8"/><rect x="14" y="18" width="11" height="2" fill="#f5b7c8"/>
-  <rect x="13" y="6" width="13" height="10" fill="#ffb7d5"/><rect x="15" y="7" width="9" height="8" fill="#8b5a3c"/>
-  <rect x="15" y="5" width="9" height="2" fill="#fff"/><rect x="15" y="15" width="9" height="2" fill="#fff"/>
-  <rect x="27" y="5" width="6" height="11" fill="#999"/><rect x="30" y="7" width="5" height="7" fill="#bbb"/>
-  <rect x="28" y="8" width="2" height="2" fill="#222"/><rect x="33" y="8" width="2" height="2" fill="#222"/>
-  <rect x="31" y="11" width="2" height="1" fill="#f66"/><rect x="16" y="17" width="3" height="3" fill="#fff"/><rect x="22" y="17" width="3" height="3" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" shape-rendering="crispEdges">
+  <!-- tail -->
+  <path d="M39 57H25V49H17V41H9V33H17V41H25V49H39Z" fill="#17151c" stroke="#08080b" stroke-width="4"/>
+  <path d="M12 34H19V41H26V49H34V55H25V48H17V41H9V34Z" fill="#fff"/>
+  <!-- pop-tart crust -->
+  <path d="M39 22H108V29H118V65H108V73H39V66H32V30H39Z" fill="#08080b"/>
+  <path d="M42 25H105V31H113V63H105V69H42V63H36V31H42Z" fill="#f4c879"/>
+  <path d="M44 29H103V35H107V59H101V65H44V59H40V35H44Z" fill="#ff9fc9"/>
+  <!-- icing highlights -->
+  <path d="M49 34H91V38H49Z" fill="#ffd0e4" opacity=".85"/>
+  <!-- sprinkles -->
+  <path d="M53 43h5v5h-5zM70 35h5v5h-5zM85 48h5v5h-5zM61 57h5v5h-5zM94 38h4v4h-4z" fill="#ff4d9d"/>
+  <path d="M77 57h4v4h-4zM48 51h4v4h-4z" fill="#ffe75e"/>
+  <!-- tuxedo cat head and ears -->
+  <path d="M104 34V18H114V25H122V18H132V34H140V43H146V61H139V69H130V75H108V69H99V61H94V44H99V34Z" fill="#09090d" stroke="#050508" stroke-width="4"/>
+  <path d="M108 25V20H113V32H105V38H100V31H108Z" fill="#f5a4c8"/>
+  <path d="M124 31V20H130V26H136V38H130V33H124Z" fill="#f5a4c8"/>
+  <!-- white tuxedo blaze, cheeks and muzzle -->
+  <path d="M119 34H125V43H131V49H139V57H132V63H119V58H112V51H116V43H119Z" fill="#fff"/>
+  <path d="M101 53H111V59H119V65H109V62H102Z" fill="#fff"/>
+  <path d="M120 42H124V49H120Z" fill="#fff"/>
+  <!-- eyes and nose -->
+  <path d="M108 44h5v6h-5zM132 44h5v6h-5z" fill="#fff"/>
+  <path d="M110 46h2v3h-2zM134 46h2v3h-2z" fill="#111"/>
+  <path d="M122 54h6v4h-6z" fill="#f58aa9"/>
+  <path d="M125 58h3v3h-3zM119 61h6v2h-6z" fill="#17151c"/>
+  <!-- whiskers -->
+  <path d="M97 55h12v2H97zM96 61h13v2H96zM136 55h12v2h-12zM137 61h11v2h-11z" fill="#fff"/>
+  <!-- little white paws -->
+  <path d="M43 69H57V77H53V81H39V76H43Z" fill="#fff" stroke="#08080b" stroke-width="4"/>
+  <path d="M77 69H91V77H87V81H73V76H77Z" fill="#fff" stroke="#08080b" stroke-width="4"/>
+  <path d="M111 70H122V77H118V81H105V76H111Z" fill="#fff" stroke="#08080b" stroke-width="4"/>
+  <path d="M132 68H143V75H139V80H127V75H132Z" fill="#fff" stroke="#08080b" stroke-width="4"/>
 </svg>
