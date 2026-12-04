@@ -44,7 +44,7 @@ body::before {
   z-index: 0;
   pointer-events: none;
   opacity: 0.15;
-  background-image: url("../assets/123.jpg");
+  background-image: url("../assets/bg2.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
