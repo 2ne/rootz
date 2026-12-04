@@ -456,6 +456,103 @@ body::before {
   color: #000;
 }
 
+/* —— Corner links and sharing —— */
+.corner-link-wrap,
+.share-widget {
+  position: fixed;
+  z-index: 19;
+  bottom: calc(var(--player-h) + 16px);
+}
+
+.corner-link-wrap {
+  left: 24px;
+}
+
+.discord-link {
+  color: #fffde0;
+  font-family: "Nunito", var(--font);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.discord-link:hover,
+.discord-link:focus-visible {
+  color: var(--accent);
+}
+
+.share-widget {
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.share-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 253, 224, 0.2);
+  border-radius: 8px;
+  background: #000;
+  color: #fffde0;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.share-toggle:hover,
+.share-toggle:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.share-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid rgba(255, 253, 224, 0.14);
+  border-radius: 10px;
+  background: #000;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.share-menu a,
+.share-menu button {
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #fffde0;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.share-menu a:hover,
+.share-menu button:hover {
+  background: rgba(253, 181, 21, 0.12);
+  color: var(--accent);
+}
+
+.share-menu button {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(255, 253, 224, 0.12);
+}
+
 /* —— Player bar —— */
 .player-spacer {
   height: calc(var(--player-h) + 24px);
