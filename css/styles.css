@@ -35,7 +35,7 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.15;
   background-image: url("../assets/123.jpg");
   background-repeat: no-repeat;
   background-position: center center;
@@ -152,7 +152,7 @@ body::before {
 .track-head,
 .track-row {
   display: grid;
-  grid-template-columns: 44px 56px minmax(0, 1fr) 72px 64px 56px;
+  grid-template-columns: 56px minmax(0, 1fr) 72px 64px 56px;
   align-items: center;
   column-gap: 18px;
 }
@@ -204,20 +204,41 @@ body::before {
 }
 
 .row-play {
-  width: 44px;
-  height: 44px;
+  position: relative;
+  overflow: hidden;
+  width: 56px;
+  height: 56px;
   border: 0;
   border-radius: 8px;
   background: var(--accent);
-  color: #000;
+  color: #fffde0;
   display: grid;
   place-items: center;
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
-.row-play:hover {
-  background: var(--accent-hot);
+.row-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.row-play-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.row-play:hover .row-play-icon,
+.track-row.is-playing .row-play-icon {
+  opacity: 1;
 }
 
 .row-play .i-pause,
@@ -672,7 +693,7 @@ body::before {
 
   .track-head,
   .track-row {
-    grid-template-columns: 42px 44px minmax(0, 1fr) 42px 32px 28px;
+    grid-template-columns: 44px minmax(0, 1fr) 42px 32px 28px;
     column-gap: 8px;
   }
 
@@ -689,19 +710,14 @@ body::before {
     display: inline;
   }
 
-  .track-art {
-    width: 44px;
-    height: 44px;
-  }
-
   .track-head .col-title,
   .col-title {
     padding-left: 4px;
   }
 
   .row-play {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
   }
 
   .track-title,
