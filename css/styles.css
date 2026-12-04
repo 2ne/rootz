@@ -36,7 +36,6 @@ body::before {
   z-index: 0;
   pointer-events: none;
   opacity: 0.15;
-  filter: grayscale(1);
   background-image: url("../assets/123.jpg");
   background-repeat: no-repeat;
   background-position: center center;
