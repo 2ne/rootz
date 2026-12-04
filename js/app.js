@@ -22,6 +22,7 @@
   const contactForm = document.getElementById("contact-form");
   const socialLinks = document.getElementById("social-links");
   const waveform = document.getElementById("logo-waveform");
+  const waveformTooltip = document.getElementById("waveform-tooltip");
   const shareToggle = document.getElementById("share-toggle");
   const shareMenu = document.getElementById("share-menu");
   const shareCopy = document.getElementById("share-copy");
@@ -183,7 +184,19 @@
       seekFromWaveform(event);
     });
     waveform.addEventListener("pointermove", (event) => {
-      if (event.buttons === 1 && audio.duration) seekFromWaveform(event);
+      if (audio.duration && Number.isFinite(audio.duration)) {
+        const bounds = waveform.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+        if (waveformTooltip) {
+          waveformTooltip.textContent = formatTime(ratio * audio.duration);
+          waveformTooltip.style.left = `${ratio * 100}%`;
+          waveformTooltip.classList.add("is-visible");
+        }
+        if (event.buttons === 1) seekFromWaveform(event);
+      }
+    });
+    waveform.addEventListener("pointerleave", () => {
+      if (waveformTooltip) waveformTooltip.classList.remove("is-visible");
     });
     waveform.addEventListener("keydown", (event) => {
       if (!audio.duration) return;
