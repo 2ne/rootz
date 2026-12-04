@@ -393,6 +393,7 @@
     contactForm.action = `https://formsubmit.co/${encodeURIComponent(config.contactEmail)}`;
   }
 
+  setupShare();
   renderTracks();
   renderSocials();
   drawWaveform();
