@@ -67,8 +67,23 @@ body::before {
 .site-header .social-links { position: fixed; z-index: 15; top: 22px; right: 24px; left: auto; gap: 18px; align-items: center; }
 .site-brand { position: fixed; z-index: 15; top: 22px; left: 24px; display: block; width: 190px; line-height: 0; }
 .site-brand img { display: block; width: 100%; height: auto; opacity: 1; visibility: visible; }
-.site-brand:hover img, .site-brand:focus-visible img { animation: brand-rainbow 2s linear infinite; }
-@keyframes brand-rainbow { to { filter: hue-rotate(360deg) saturate(1.8); } }
+.site-brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, #ff3030, #ff9d00, #fff000, #35d65b, #20d9e8, #3867ff, #a83dff, #ff3030);
+  background-size: 200% 100%;
+  -webkit-mask: url("https://raw.githubusercontent.com/2ne/rootz/main/assets/pc.png") center / 100% 100% no-repeat;
+  mask: url("https://raw.githubusercontent.com/2ne/rootz/main/assets/pc.png") center / 100% 100% no-repeat;
+  mix-blend-mode: color;
+}
+.site-brand:hover::after, .site-brand:focus-visible::after {
+  opacity: 1;
+  animation: brand-rainbow-sweep 1.8s linear infinite;
+}
+@keyframes brand-rainbow-sweep { to { background-position: -200% 0; } }
 .site-header .social-links a { padding: 4px; background: transparent; color: #fffde0; border-radius: 0; transition: color 0.18s ease, transform 0.18s ease; }
 .site-header .social-links a:hover, .site-header .social-links a:focus-visible { color: var(--accent); transform: translateY(-2px); opacity: 1; }
 .site-header .social-icon { width: 22px; height: 22px; border-radius: 0; background: transparent; color: inherit; transition: color 0.18s ease; }
