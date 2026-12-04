@@ -131,14 +131,17 @@ body::before {
   top: 12px;
   left: 24px;
   display: block;
-  width: 150px;
+  width: 190px;
   line-height: 0;
 }
 
 .site-brand img {
   display: block;
+  display: block;
   width: 100%;
   height: auto;
+  opacity: 1;
+  visibility: visible;
 }
 
 .site-header .social-links a {
@@ -890,7 +893,7 @@ body::before {
   .site-brand {
     top: 10px;
     left: 12px;
-    width: 124px;
+    width: 156px;
   }
 
   .site-header .social-icon,
