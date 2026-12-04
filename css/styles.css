@@ -4,7 +4,7 @@
   --row: #000;
   --accent: #fdb515;
   --accent-hot: #ffc640;
-  --text: #ffffff;
+  --text: #fffde0;
   --muted: #7d918a;
   --player-h: 64px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -24,13 +24,23 @@ body {
   font-weight: 600;
   color: var(--text);
   background-color: var(--bg);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
   background-image: url("../assets/123.jpg");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
   background-attachment: fixed;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
 .bg-grain {
