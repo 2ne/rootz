@@ -36,9 +36,9 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $function$
   select exists (select 1 from public.phunk_admins where user_id = auth.uid());
-$;
+$function$;
 
 revoke all on function public.is_phunk_admin() from public;
 grant execute on function public.is_phunk_admin() to anon, authenticated;
