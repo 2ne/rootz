@@ -1,6 +1,6 @@
 /**
  * Track catalogue — edit this file to add/replace songs.
- * Put MP3s in /assets/music and cover art in /assets/art.
+ * Put MP3s in /assets/music and cover art in /assets/album-art.
  */
 window.ROOTS_TRACKS = [
   {
@@ -11,7 +11,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/ChatGPT Image Aug 21, 2026, 08_51_45 PM.png",
+    art: "assets/album-art/fly.png",
   },
   {
     id: "fly-2",
@@ -22,7 +22,7 @@ window.ROOTS_TRACKS = [
     bpm: 183,
     key: "E Minor",
     src: "assets/music/THA SLIME - 183 BPM - RAP - EMINOR.mp3",
-    art: "assets/art/1.jpg",
+    art: "assets/album-art/tha-slime.jpg",
   },
   {
     id: "fly-3",
@@ -32,7 +32,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/ChatGPT Image Aug 21, 2026, 08_51_45 PM.png",
+    art: "assets/album-art/fly.png",
   },
   {
     id: "fly-4",
@@ -43,7 +43,7 @@ window.ROOTS_TRACKS = [
     bpm: 183,
     key: "E Minor",
     src: "assets/music/THA SLIME - 183 BPM - RAP - EMINOR.mp3",
-    art: "assets/art/1.jpg",
+    art: "assets/album-art/tha-slime.jpg",
   },
   {
     id: "fly-5",
@@ -53,7 +53,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/ChatGPT Image Aug 21, 2026, 08_51_45 PM.png",
+    art: "assets/album-art/fly.png",
   },
   {
     id: "fly-6",
@@ -64,7 +64,7 @@ window.ROOTS_TRACKS = [
     bpm: 183,
     key: "E Minor",
     src: "assets/music/THA SLIME - 183 BPM - RAP - EMINOR.mp3",
-    art: "assets/art/1.jpg",
+    art: "assets/album-art/tha-slime.jpg",
   },
   {
     id: "fly-7",
@@ -74,7 +74,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/ChatGPT Image Aug 21, 2026, 08_51_45 PM.png",
+    art: "assets/album-art/fly.png",
   },
   {
     id: "fly-8",
@@ -85,7 +85,7 @@ window.ROOTS_TRACKS = [
     bpm: 183,
     key: "E Minor",
     src: "assets/music/THA SLIME - 183 BPM - RAP - EMINOR.mp3",
-    art: "assets/art/1.jpg",
+    art: "assets/album-art/tha-slime.jpg",
   },
   {
     id: "fly-9",
@@ -95,7 +95,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/ChatGPT Image Aug 21, 2026, 08_51_45 PM.png",
+    art: "assets/album-art/fly.png",
   },
   {
     id: "fly-10",
@@ -106,7 +106,7 @@ window.ROOTS_TRACKS = [
     bpm: 183,
     key: "E Minor",
     src: "assets/music/THA SLIME - 183 BPM - RAP - EMINOR.mp3",
-    art: "assets/art/1.jpg",
+    art: "assets/album-art/tha-slime.jpg",
   }
 ];
 
