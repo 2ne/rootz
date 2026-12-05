@@ -98,22 +98,22 @@ body::before {
   z-index: 1000;
   top: 42%;
   left: 0;
-  width: 5600px;
-  height: 3440px;
+  width: 1400px;
+  height: 920px;
   pointer-events: none;
 }
 .nyan-flight img {
   position: absolute;
   top: 80px;
   left: 0;
-  width: 5600px;
-  height: 3360px;
+  width: 1400px;
+  height: 840px;
   object-fit: contain;
 }
 .nyan-bubble {
   position: absolute;
   top: -44px;
-  left: 1840px;
+  left: 184px;
   z-index: 2;
   padding: 16px 26px;
   border: 2px solid var(--accent);
