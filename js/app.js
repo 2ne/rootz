@@ -611,7 +611,6 @@
         .eq("is_published", true).order("sort_order", { ascending: true })
         .order("created_at", { ascending: false });
       if (error) throw error;
-      if (!data || !data.length) return;
       tracks = data.map((item) => ({
         id: item.id, title: item.title, artist: item.artist || "Strange Soul",
         duration: formatTime(Number(item.duration_seconds) || 0),
