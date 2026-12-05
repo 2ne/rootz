@@ -26,6 +26,7 @@
   const btnMute = document.getElementById("btn-mute");
   const iconPlay = document.getElementById("icon-play");
   const iconPause = document.getElementById("icon-pause");
+  const contactForm = document.getElementById("contact-form");
   const socialLinks = document.getElementById("social-links");
   const waveform = document.getElementById("logo-waveform");
   const waveformTooltip = document.getElementById("waveform-tooltip");
@@ -459,6 +460,10 @@
       timeCurrent.textContent = "0:00";
     }
   });
+
+  if (config.contactEmail && contactForm) {
+    contactForm.action = `https://formsubmit.co/${encodeURIComponent(config.contactEmail)}`;
+  }
 
   setupShare();
   renderTracks();
