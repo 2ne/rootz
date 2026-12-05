@@ -124,6 +124,149 @@
     }
   });
 
+  const audioInput = trackForm.elements.audio;
+  const analysisStatus = document.getElementById("analysis-status");
+  let analysisRun = 0;
+
+  function fft(real, imag) {
+    const n = real.length;
+    for (let i = 1, j = 0; i < n; i++) {
+      let bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) {
+        [real[i], real[j]] = [real[j], real[i]];
+        [imag[i], imag[j]] = [imag[j], imag[i]];
+      }
+    }
+    for (let len = 2; len <= n; len <<= 1) {
+      const angle = -2 * Math.PI / len;
+      const wLenR = Math.cos(angle), wLenI = Math.sin(angle);
+      for (let i = 0; i < n; i += len) {
+        let wr = 1, wi = 0;
+        for (let j = 0; j < len / 2; j++) {
+          const u = i + j, v = u + len / 2;
+          const vr = real[v] * wr - imag[v] * wi;
+          const vi = real[v] * wi + imag[v] * wr;
+          real[v] = real[u] - vr; imag[v] = imag[u] - vi;
+          real[u] += vr; imag[u] += vi;
+          const nextWr = wr * wLenR - wi * wLenI;
+          wi = wr * wLenI + wi * wLenR; wr = nextWr;
+        }
+      }
+    }
+  }
+
+  function analyseDecodedAudio(buffer) {
+    const targetRate = buffer.sampleRate > 26000 ? 22050 : buffer.sampleRate;
+    const stride = Math.max(1, Math.round(buffer.sampleRate / targetRate));
+    const sampleRate = buffer.sampleRate / stride;
+    const source = buffer.getChannelData(0);
+    const sampleCount = Math.min(Math.floor(source.length / stride), Math.floor(sampleRate * 90));
+    const samples = new Float32Array(sampleCount);
+    const right = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : null;
+    for (let i = 0; i < sampleCount; i++) {
+      const p = i * stride;
+      samples[i] = right ? (source[p] + right[p]) * 0.5 : source[p];
+    }
+
+    const size = 2048, hop = 1024;
+    const real = new Float64Array(size), imag = new Float64Array(size);
+    const previous = new Float64Array(size / 2 + 1);
+    const novelty = [], chroma = new Float64Array(12);
+    const frames = Math.floor((sampleCount - size) / hop);
+    if (frames < 10) throw new Error("This audio file is too short to analyse.");
+
+    for (let frame = 0; frame < frames; frame++) {
+      const offset = frame * hop;
+      for (let i = 0; i < size; i++) {
+        real[i] = samples[offset + i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (size - 1)));
+        imag[i] = 0;
+      }
+      fft(real, imag);
+      let flux = 0;
+      for (let bin = 1; bin <= size / 2; bin++) {
+        const magnitude = Math.hypot(real[bin], imag[bin]);
+        flux += Math.max(0, magnitude - previous[bin]);
+        previous[bin] = magnitude;
+        const hz = bin * sampleRate / size;
+        if (hz >= 55 && hz <= 2000) {
+          const midi = Math.round(69 + 12 * Math.log2(hz / 440));
+          chroma[((midi % 12) + 12) % 12] += magnitude;
+        }
+      }
+      novelty.push(flux);
+    }
+
+    const mean = novelty.reduce((sum, value) => sum + value, 0) / novelty.length;
+    const onset = novelty.map(value => Math.max(0, value - mean));
+    const minLag = Math.max(1, Math.round(sampleRate / hop * 60 / 200));
+    const maxLag = Math.min(onset.length - 2, Math.round(sampleRate / hop * 60 / 60));
+    let bestLag = 0, bestScore = -Infinity;
+    for (let lag = minLag; lag <= maxLag; lag++) {
+      let score = 0, normA = 0, normB = 0;
+      for (let i = lag; i < onset.length; i++) {
+        score += onset[i] * onset[i - lag];
+        normA += onset[i] * onset[i];
+        normB += onset[i - lag] * onset[i - lag];
+      }
+      score /= Math.sqrt(normA * normB) || 1;
+      if (score > bestScore) { bestScore = score; bestLag = lag; }
+    }
+    let bpm = bestLag ? Math.round(60 * sampleRate / (hop * bestLag)) : null;
+    if (bpm && bpm < 75) bpm *= 2;
+    else if (bpm && bpm > 150) bpm = Math.round(bpm / 2);
+
+    const major = [6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88];
+    const minor = [6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+    const names = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+    let bestKey = "", bestCorrelation = -Infinity;
+    const chromaMean = chroma.reduce((a,b) => a+b, 0) / 12;
+    const centered = Array.from(chroma, value => value - chromaMean);
+    for (let root = 0; root < 12; root++) {
+      for (const [mode, profile] of [["Major",major],["Minor",minor]]) {
+        const pMean = profile.reduce((a,b) => a+b, 0) / 12;
+        const p = profile.map(value => value - pMean);
+        let dot = 0, a2 = 0, b2 = 0;
+        for (let i = 0; i < 12; i++) {
+          dot += centered[(i + root) % 12] * p[i];
+          a2 += centered[(i + root) % 12] ** 2;
+          b2 += p[i] ** 2;
+        }
+        const correlation = dot / (Math.sqrt(a2 * b2) || 1);
+        if (correlation > bestCorrelation) {
+          bestCorrelation = correlation; bestKey = names[root] + " " + mode;
+        }
+      }
+    }
+    return { bpm, key: bestKey };
+  }
+
+  audioInput.addEventListener("change", async () => {
+    const file = audioInput.files && audioInput.files[0];
+    if (!file) return;
+    const run = ++analysisRun;
+    analysisStatus.textContent = "Analysing BPM and key…";
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) throw new Error("Audio analysis isn't supported in this browser.");
+      const context = new AudioContextClass();
+      try {
+        const decoded = await context.decodeAudioData(await file.arrayBuffer());
+        const result = analyseDecodedAudio(decoded);
+        if (run !== analysisRun) return;
+        if (result.bpm) trackForm.elements.bpm.value = result.bpm;
+        if (result.key) trackForm.elements.musical_key.value = result.key;
+        analysisStatus.textContent = "Analysis complete — check the suggested BPM and key before saving.";
+      } finally {
+        await context.close();
+      }
+    } catch (error) {
+      if (run === analysisRun) analysisStatus.textContent = "Couldn't analyse this file automatically. You can enter BPM and key manually.";
+      console.warn("PHUNK CULT audio analysis failed:", error);
+    }
+  });
+
   function readAudioDuration(file) {
     return new Promise((resolve) => {
       const audio = document.createElement("audio");
