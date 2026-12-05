@@ -166,7 +166,7 @@ body::before {
 .track-head > div:nth-child(n + 3), .track-row > .col-duration, .track-row > .col-genre, .track-row > .col-bpm, .track-row > .col-key { text-align: center; }
 .track-head .col-title { padding-left: 12px; }
 .track-list { display: flex; flex-direction: column; gap: 8px; }
-.track-row { padding: 6px 8px 6px 6px; background-color: var(--row); background-image: linear-gradient(to right, rgba(78, 78, 78, 0.62), rgba(78, 78, 78, 0.62)); background-repeat: no-repeat; background-size: var(--track-progress, 0%) 100%; border-radius: 10px; cursor: pointer; transition: background-size 0.22s linear, box-shadow 0.15s ease, transform 0.15s ease; }
+.track-row { padding: 6px 8px 6px 6px; background-color: var(--row); background-image: linear-gradient(to right, rgba(38, 38, 38, 0.78), rgba(38, 38, 38, 0.78)); background-repeat: no-repeat; background-size: var(--track-progress, 0%) 100%; border-radius: 10px; cursor: pointer; transition: background-size 0.22s linear, box-shadow 0.15s ease, transform 0.15s ease; }
 .track-row:hover { transform: translateY(-1px); }
 .track-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .track-row.is-active { box-shadow: none; }
