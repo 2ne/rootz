@@ -30,15 +30,26 @@ create table if not exists public.tracks (
 alter table public.tracks enable row level security;
 alter table public.phunk_admins enable row level security;
 
+create or replace function public.is_phunk_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (select 1 from public.phunk_admins where user_id = auth.uid());
+$;
+
+revoke all on function public.is_phunk_admin() from public;
+grant execute on function public.is_phunk_admin() to anon, authenticated;
+
 create policy "Published tracks are visible to everyone"
 on public.tracks for select
-using (is_published = true or exists (
-  select 1 from public.phunk_admins a where a.user_id = auth.uid()
-));
+using (is_published = true or public.is_phunk_admin());
 
 create policy "Admins can insert tracks"
 on public.tracks for insert to authenticated
-with check (exists (select 1 from public.phunk_admins a where a.user_id = auth.uid()));
+with check (public.is_phunk_admin());
 
 create policy "Admins can update tracks"
 on public.tracks for update to authenticated
