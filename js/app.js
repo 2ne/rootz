@@ -378,6 +378,14 @@
     }
   }
 
+  function toggleTrack(i) {
+    if (i === index && audio.src) {
+      playPause();
+    } else {
+      loadTrack(i, { autoplay: true });
+    }
+  }
+
   let pendingDownload = null;
   let authorizedDownload = null;
   const downloadModal = document.createElement("div");
@@ -454,17 +462,11 @@
     const playBtn = event.target.closest("[data-play-index]");
     const row = event.target.closest(".track-row");
     if (playBtn) {
-      const i = Number(playBtn.dataset.playIndex);
-      if (i === index && !audio.paused) {
-        audio.pause();
-        setPlayingUI(false);
-      } else {
-        loadTrack(i, { autoplay: true });
-      }
+      toggleTrack(Number(playBtn.dataset.playIndex));
       return;
     }
     if (row) {
-      loadTrack(Number(row.dataset.index), { autoplay: true });
+      toggleTrack(Number(row.dataset.index));
     }
   });
 
@@ -474,7 +476,7 @@
     const row = event.target.closest(".track-row");
     if (!row) return;
     event.preventDefault();
-    loadTrack(Number(row.dataset.index), { autoplay: true });
+    toggleTrack(Number(row.dataset.index));
   });
 
   btnPlay.addEventListener("click", playPause);
