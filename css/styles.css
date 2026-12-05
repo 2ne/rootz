@@ -87,6 +87,16 @@ body::before {
 @keyframes brand-rainbow-sweep { to { background-position: -200% 0; } }
 .site-header .social-links a { padding: 4px; background: transparent; color: #fffde0; border-radius: 0; transition: color 0.18s ease, transform 0.18s ease; }
 .site-header .social-links a:hover, .site-header .social-links a:focus-visible { color: var(--accent); transform: translateY(-2px); opacity: 1; }
+.site-header .social-links a[data-social="twitch"]:hover,
+.site-header .social-links a[data-social="twitch"]:focus-visible { color: #61259f; }
+.site-header .social-links a[data-social="instagram"]:hover,
+.site-header .social-links a[data-social="instagram"]:focus-visible { color: #0082cd; }
+.site-header .social-links a[data-social="spotify"]:hover,
+.site-header .social-links a[data-social="spotify"]:focus-visible { color: #00af40; }
+.site-header .social-links a[data-social="soundcloud"]:hover,
+.site-header .social-links a[data-social="soundcloud"]:focus-visible { color: #fbdd01; }
+.site-header .social-links a[data-social="youtube"]:hover,
+.site-header .social-links a[data-social="youtube"]:focus-visible { color: #e31d1a; }
 .site-header .social-icon { width: 22px; height: 22px; border-radius: 0; background: transparent; color: inherit; transition: color 0.18s ease; }
 .site-header .social-icon svg { width: 22px; height: 22px; }
 .avatar { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; display: block; }
