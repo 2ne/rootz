@@ -96,7 +96,7 @@ body::before {
 .nyan-flight {
   position: fixed;
   z-index: 1000;
-  top: 42%;
+  top: calc(50vh - 460px);
   left: 0;
   width: 1400px;
   height: 920px;
@@ -112,8 +112,8 @@ body::before {
 }
 .nyan-bubble {
   position: absolute;
-  top: -44px;
-  left: 184px;
+  top: 150px;
+  left: 980px;
   z-index: 2;
   padding: 16px 26px;
   border: 2px solid var(--accent);
