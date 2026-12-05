@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Rafaella";
-  src: url("/assets/rafaella.woff2?v=20261204-2110") format("woff2"), url("../assets/rafaella.woff2?v=20261204-2110") format("woff2");
+  src: url("../assets/fonts/rafaella.otf?v=20261205") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -65,26 +65,8 @@ body::before {
 .waveform-tooltip.is-visible { opacity: 1; transform: translate(-50%, 0); }
 .logo-waveform:focus-visible { filter: drop-shadow(0 0 4px rgba(253, 181, 21, 0.7)); }
 .site-header .social-links { position: fixed; z-index: 15; top: 22px; right: 24px; left: auto; gap: 18px; align-items: center; }
-.site-brand { position: fixed; z-index: 15; top: 22px; left: 24px; display: block; width: 190px; line-height: 0; }
-.site-brand img { display: block; width: 100%; height: auto; opacity: 1; visibility: visible; }
-.site-brand::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(90deg, #ff3030, #ff9d00, #fff000, #35d65b, #20d9e8, #3867ff, #a83dff, #ff3030);
-  background-size: 200% 100%;
-  -webkit-mask: url("https://raw.githubusercontent.com/2ne/rootz/main/assets/pc.png") center / 100% 100% no-repeat;
-  mask: url("https://raw.githubusercontent.com/2ne/rootz/main/assets/pc.png") center / 100% 100% no-repeat;
-  mix-blend-mode: normal;
-  mask-mode: alpha;
-}
-.site-brand:hover::after, .site-brand:focus-visible::after {
-  opacity: 1;
-  animation: brand-rainbow-sweep 1.8s linear infinite;
-}
-@keyframes brand-rainbow-sweep { to { background-position: -200% 0; } }
+.site-brand { position: fixed; z-index: 15; top: 16px; left: 24px; display: block; color: var(--text); font-family: "Rafaella", var(--font); font-size: 36px; font-weight: 400; line-height: 1.15; text-decoration: none; white-space: nowrap; transition: color 0.18s ease, transform 0.18s ease; }
+.site-brand:hover, .site-brand:focus-visible { color: var(--accent); transform: translateY(-1px); outline: none; }
 .site-header .social-links a { padding: 4px; background: transparent; color: #fffde0; border-radius: 0; transition: color 0.18s ease, transform 0.18s ease; }
 .site-header .social-links a:hover, .site-header .social-links a:focus-visible { color: var(--accent); transform: translateY(-2px); opacity: 1; }
 .site-header .social-links a[data-social="twitch"]:hover,
@@ -181,7 +163,7 @@ body::before {
 .connect-section { margin-top: 72px; }
 .connect-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
 .contact-block { width: min(100%, 560px); margin: 0 auto; text-align: center; }
-.connect-section h2 { margin: 0 0 8px; font-family: "Nunito", var(--font); font-size: clamp(38px, 6vw, 54px); line-height: 1.1; font-weight: 800; font-style: normal; color: var(--accent); text-transform: uppercase; letter-spacing: 0.02em; }
+.connect-section h2 { margin: 0 0 8px; font-family: "Rafaella", var(--font); font-size: clamp(38px, 6vw, 54px); line-height: 1.1; font-weight: 800; font-style: normal; color: var(--accent); text-transform: uppercase; letter-spacing: 0.02em; }
 #connect-heading { margin: 0 0 8px; line-height: 1; text-align: center; }
 .contact-heading-image { display: block; width: clamp(190px, 30vw, 290px); max-width: 100%; height: auto; margin: 0 auto; object-fit: contain; }
 .section-lede { margin: 0 0 20px; color: #fffde0; font-size: 13px; font-weight: 600; line-height: 1.55; text-align: center; }
@@ -289,7 +271,7 @@ body::before {
 @media (max-width: 640px) {
   .site-header { padding-top: 56px; }
   .site-header .social-links { top: 14px; right: 12px; left: auto; gap: 14px; }
-  .site-brand { top: 14px; left: 12px; width: 156px; }
+  .site-brand { top: 10px; left: 12px; font-size: 29px; }
   .site-header .social-icon, .site-header .social-icon svg { width: 20px; height: 20px; }
   .waveform-wrap { width: calc(100vw - 20px); margin-top: 12px; }
   .logo-waveform { height: 38px; }
