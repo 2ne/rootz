@@ -70,6 +70,7 @@
               <input type="hidden" name="_subject" value="Roots — new message" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
               <label class="field">
                 <span>Name</span>
                 <input type="text" name="name" required autocomplete="name" placeholder="Your name" />
@@ -83,6 +84,7 @@
                 <textarea name="message" rows="4" required placeholder="What are you after?"></textarea>
               </label>
               <button type="submit" class="btn-submit">Send message</button>
+              <p class="form-status" role="status" aria-live="polite"></p>
             </form>
 
           </div>
@@ -188,7 +190,7 @@
     <audio id="audio" preload="metadata"></audio>
 
     <script src="js/tracks.js?v=20261205-album-art-folder"></script>
-    <script src="js/app.js?v=20261205-track-fill-reset"></script>
+    <script src="js/app.js?v=20261205-contact-form-ajax"></script>
     <script>
       (() => {
         const avatar = document.querySelector(".avatar");
