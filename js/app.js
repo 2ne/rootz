@@ -375,8 +375,23 @@
     }
   }
 
+  let downloadsUnlocked = false;
+
   trackList.addEventListener("click", (event) => {
-    if (event.target.closest(".track-download")) return;
+    const downloadLink = event.target.closest(".track-download");
+    if (downloadLink) {
+      if (downloadsUnlocked) return;
+      event.preventDefault();
+      const enteredPassword = window.prompt("PHUNK CULT DOWNLOADS — Enter the vault password");
+      if (enteredPassword === null) return;
+      if (enteredPassword === String(config.downloadPassword || "")) {
+        downloadsUnlocked = true;
+        downloadLink.click();
+      } else {
+        window.alert("Wrong password. The vault stays locked.");
+      }
+      return;
+    }
     const playBtn = event.target.closest("[data-play-index]");
     const row = event.target.closest(".track-row");
     if (playBtn) {
