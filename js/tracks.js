@@ -11,7 +11,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/1.jpg",
+    art: "assets/ChatGPT Image Aug 21, 2026, 08_51_45 PM.png",
   },
   {
     id: "fly-2",
@@ -32,7 +32,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/1.jpg",
+    art: "assets/ChatGPT Image Aug 21, 2026, 08_51_45 PM.png",
   },
   {
     id: "fly-4",
@@ -53,7 +53,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/1.jpg",
+    art: "assets/ChatGPT Image Aug 21, 2026, 08_51_45 PM.png",
   },
   {
     id: "fly-6",
@@ -74,7 +74,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/1.jpg",
+    art: "assets/ChatGPT Image Aug 21, 2026, 08_51_45 PM.png",
   },
   {
     id: "fly-8",
@@ -95,7 +95,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/1.jpg",
+    art: "assets/ChatGPT Image Aug 21, 2026, 08_51_45 PM.png",
   },
   {
     id: "fly-10",
