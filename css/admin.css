@@ -2,3 +2,6 @@
 
 /* Track ordering controls */
 .admin-track{cursor:grab;transition:background .15s,border-color .15s}.admin-track:active{cursor:grabbing}.admin-track.is-dragging{opacity:.35}.admin-track.drag-before{border-top:2px solid #fdb515}.admin-track.drag-after{border-bottom:2px solid #fdb515}.admin-drag-handle{flex:0 0 26px;padding:0;border:0;background:transparent;color:#fdb515;font-size:22px;cursor:grab}.admin-track-actions button:disabled{opacity:.25;cursor:not-allowed}.admin-track-actions button:disabled:hover{border-color:rgba(255,253,224,.2);color:#fffde0}
+
+/* Keep the site-wide translucent background layer off the admin page. */
+.admin-body::before{display:none!important;content:none!important}.admin-body .admin-shell{position:relative;z-index:1}.admin-body .admin-panel{background:#000!important;opacity:1!important;}
