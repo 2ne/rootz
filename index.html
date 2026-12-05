@@ -206,7 +206,7 @@
           flight.style.left = `-${flightWidth}px`;
           const travel = flight.animate(
             [{ left: `-${flightWidth}px` }, { left: `${viewportWidth + flightWidth}px` }],
-            { duration: 5500, easing: "linear", fill: "forwards" }
+            { duration: 12000, easing: "linear", fill: "forwards" }
           );
           travel.addEventListener("finish", () => flight.remove(), { once: true });
         };
