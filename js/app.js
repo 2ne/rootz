@@ -320,6 +320,7 @@
 
   function loadTrack(i, { autoplay = false } = {}) {
     if (!tracks.length) return;
+    trackList.querySelectorAll(".track-row").forEach((row) => row.style.setProperty("--track-progress", "0%"));
     index = ((i % tracks.length) + tracks.length) % tracks.length;
     const track = tracks[index];
     audio.src = track.src;
