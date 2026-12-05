@@ -11,6 +11,7 @@
 
   const audio = document.getElementById("audio");
   const trackList = document.getElementById("track-list");
+  const vibeFilter = document.getElementById("vibe-filter");
   const npArt = document.getElementById("np-art");
   const npTitle = document.getElementById("np-title");
   const npArtist = document.getElementById("np-artist");
@@ -41,6 +42,7 @@
   let waveformFrame = null;
 
   let index = 0;
+  let selectedVibe = "all";
   let shuffle = false;
   let repeat = false;
   let seeking = false;
@@ -239,9 +241,28 @@
     return `${m}:${String(s).padStart(2, "0")}`;
   }
 
+  function trackVibe(track) {
+    return String(track.genre || "WEST COAST").trim().toUpperCase();
+  }
+
+  function setupVibeFilter() {
+    if (!vibeFilter) return;
+    const vibes = [...new Set(tracks.map(trackVibe))].sort();
+    vibeFilter.innerHTML = '<option value="all">ALL VIBES</option>' +
+      vibes.map(vibe => `<option value="${vibe}">${vibe}</option>`).join("");
+    vibeFilter.addEventListener("change", () => {
+      selectedVibe = vibeFilter.value;
+      renderTracks();
+    });
+  }
+
   function renderTracks() {
-    trackList.innerHTML = tracks
-      .map((track, i) => {
+    const visibleTracks = tracks
+      .map((track, i) => ({ track, i }))
+      .filter(({ track }) => selectedVibe === "all" || trackVibe(track) === selectedVibe);
+
+    trackList.innerHTML = visibleTracks.length ? visibleTracks
+      .map(({ track, i }) => {
         return `
           <div
             class="track-row${i === index ? " is-active" : ""}"
@@ -278,7 +299,7 @@
           </div>
         `;
       })
-      .join("");
+      .join("") : '<p class="track-empty">NO TRACKS IN THIS VIBE YET.</p>';
   }
 
   function renderSocials() {
