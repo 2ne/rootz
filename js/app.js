@@ -632,7 +632,7 @@
         bpm: item.bpm ?? "—", key: item.musical_key || "—",
         genre: item.genre || "WEST COAST",
         src: client.storage.from("music").getPublicUrl(item.audio_path).data.publicUrl,
-        art: item.artwork_path ? client.storage.from("artwork").getPublicUrl(item.artwork_path).data.publicUrl : "assets/album-art/art-1.svg",
+        art: item.artwork_path ? client.storage.from("artwork").getPublicUrl(item.artwork_path).data.publicUrl : "assets/album-art/tha-slime.jpg",
       }));
     } catch (error) {
       console.warn("PHUNK CULT couldn't load the online vault; using the local catalogue.", error);
