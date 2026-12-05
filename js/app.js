@@ -1,6 +1,13 @@
 (() => {
   const tracks = Array.isArray(window.ROOTS_TRACKS) ? window.ROOTS_TRACKS : [];
-  const config = window.ROOTS_CONFIG || { socials: [], contactEmail: "" };
+  const defaultSocials = [
+    { icon: "twitch", label: "Twitch", href: "https://www.twitch.tv/strangesoul_" },
+    { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/strangesoulmusic/" },
+    { icon: "spotify", label: "Spotify", href: "https://open.spotify.com/playlist/6MjalpkReEJVIc2rivrljc?si=uGwMq9KOTImWAMr7NxyCFg" },
+    { icon: "soundcloud", label: "SoundCloud", href: "https://soundcloud.com/strgsl" },
+    { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@strangesoulmusic" },
+  ];
+  const config = window.ROOTS_CONFIG || { socials: defaultSocials, contactEmail: "" };
 
   const audio = document.getElementById("audio");
   const trackList = document.getElementById("track-list");
@@ -38,6 +45,7 @@
   let seeking = false;
 
   const socialIcons = {
+    twitch: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 2 1.5 6v14h5v3h3l3-3h4l6-6V2H4zm16 11-3 3h-5l-3 3v-3H5V4h15v9zM10 7v5h2V7h-2zm5 0v5h2V7h-2z"/></svg>`,
     instagram: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.5 6.75a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg>`,
     soundcloud: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 10a3.5 3.5 0 0 1 0 7H7.2A4.2 4.2 0 0 1 7.05 8.6 5.4 5.4 0 0 1 17.4 9.1 3.48 3.48 0 0 1 17.5 10zM3 11v6h1.2V11zm2.2-1.5v7.5h1.2V9.5zm2.2.8v6.7h1.2v-6.7z"/></svg>`,
     spotify: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.8 9.2c4.1-1.15 8.8-.65 11.5 1.05"/><path d="M7.5 12.1c3.4-.9 7.1-.45 9.6 1.05"/><path d="M8.2 14.8c2.7-.65 5.4-.3 7.5.9"/></svg>`,
@@ -273,12 +281,12 @@
   }
 
   function renderSocials() {
-    socialLinks.innerHTML = (config.socials || [])
+    const socials = config.socials && config.socials.length ? config.socials : defaultSocials;\n    socialLinks.innerHTML = socials
       .map((item) => {
         const icon = socialIcons[item.icon] || socialIcons.instagram;
         return `
           <li>
-            <a href="${item.href}" target="_blank" rel="noopener noreferrer" aria-label="${item.label}" title="${item.label}">
+            <a href="${item.href}" data-social="${item.icon}" target="_blank" rel="noopener noreferrer" aria-label="${item.label}" title="${item.label}">
               <span class="social-icon">${icon}</span>
             </a>
           </li>
