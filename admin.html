@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PHUNK CULT — Vault Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261205-download-modal-fit">
+  <link rel="stylesheet" href="css/admin.css?v=20261205-vault-manager">
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <a class="admin-back" href="./">← BACK TO THE VAULT</a>
+    <header class="admin-heading">
+      <p>PHUNK CULT // PRIVATE ACCESS</p>
+      <h1>VAULT MANAGER</h1>
+      <span>UPLOAD. CURATE. RELEASE.</span>
+    </header>
+    <section id="admin-login" class="admin-panel">
+      <h2>ADMIN ACCESS</h2>
+      <p>Sign in with the account you created in Supabase.</p>
+      <form id="login-form" class="admin-form">
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">ENTER THE VAULT ↗</button>
+      </form>
+      <p id="login-status" class="admin-status" role="status"></p>
+    </section>
+    <section id="admin-dashboard" hidden>
+      <div class="admin-toolbar"><div><p class="admin-kicker">CONTROL ROOM</p><h2>YOUR CATALOGUE</h2></div><button id="logout-button" class="admin-secondary" type="button">SIGN OUT</button></div>
+      <section class="admin-panel">
+        <h2 id="editor-heading">ADD A NEW TRACK</h2>
+        <form id="track-form" class="admin-form admin-grid">
+          <input type="hidden" name="id">
+          <label class="wide">MP3 FILE<input name="audio" type="file" accept="audio/mpeg,.mp3" required></label>
+          <label class="wide">COVER ART (OPTIONAL)<input name="artwork" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <label>TRACK TITLE<input name="title" required maxlength="100" placeholder="Track title"></label>
+          <label>ARTIST<input name="artist" value="Strange Soul" required maxlength="100"></label>
+          <label>BPM<input name="bpm" type="number" min="1" max="400" placeholder="e.g. 92"></label>
+          <label>KEY<input name="musical_key" maxlength="30" placeholder="e.g. C Minor"></label>
+          <label class="wide">VIBE / GENRE<input name="genre" value="WEST COAST" maxlength="50"></label>
+          <label class="admin-check wide"><input name="is_published" type="checkbox"> Publish immediately (otherwise save as draft)</label>
+          <div class="admin-actions wide"><button id="save-track" type="submit">SAVE TRACK</button><button id="cancel-edit" class="admin-secondary" type="button" hidden>CANCEL EDIT</button></div>
+        </form>
+        <p id="upload-status" class="admin-status" role="status"></p>
+        <p class="admin-hint">When editing a track, leave the MP3 or artwork field empty to keep the existing file.</p>
+      </section>
+      <section class="admin-panel">
+        <div class="admin-toolbar"><h2>THE CATALOGUE</h2><span id="track-count" class="admin-kicker"></span></div>
+        <div id="admin-track-list" class="admin-track-list"><p>Loading tracks…</p></div>
+      </section>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js?v=20261205-vault-manager"></script>
+  <script src="js/admin.js?v=20261205-vault-manager"></script>
+</body>
+</html>
