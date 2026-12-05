@@ -112,6 +112,8 @@ window.ROOTS_TRACKS = [
 
 /** Social links + contact form target — update before going live */
 window.ROOTS_CONFIG = {
+  // Temporary front-end gate only; move to server-side auth for real protection.
+  downloadPassword: "PHUNKVAULT",
   contactEmail: "strangesoulmusic@gmail.com",
   discordInvite: "https://discord.gg/YbWP9Cayfq",
   socials: [
