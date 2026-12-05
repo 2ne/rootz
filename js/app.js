@@ -397,7 +397,7 @@
       <button class="download-modal__close" type="button" aria-label="Close" data-download-close>&times;</button>
       <div class="download-modal__mark" aria-hidden="true"><img src="assets/eyes.png" alt="" /></div>
       <p class="download-modal__eyebrow">PHUNK CULT // THE VAULT</p>
-      <h2 id="download-modal-title">ACCESS REQUIRED</h2>
+      <h2 id="download-modal-title">Access Required</h2>
       <p id="download-modal-copy" class="download-modal__copy">This download is locked. Enter the vault password to continue.</p>
       <form class="download-modal__form">
         <label for="download-password">VAULT PASSWORD</label>
