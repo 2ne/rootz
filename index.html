@@ -60,7 +60,30 @@
         <div class="connect-grid">
           <div class="contact-block">
             <h2 id="connect-heading"><img class="contact-heading-image" src="assets/contact.png" alt="Contact Me" /></h2>
-            <p class="section-lede">The contact form is temporarily unavailable. Please check back soon.</p>
+            <p class="section-lede">When getting in touch, please include your name and email address, the title of the beat you're interested in, and any ideas or details you have for the track. The more information you provide, the better I can understand your vision and what you're looking to create.</p>
+            <form
+              id="contact-form"
+              class="contact-form"
+              action="https://formsubmit.co/strangesoulmusic@gmail.com"
+              method="POST"
+            >
+              <input type="hidden" name="_subject" value="Roots — new message" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+              <label class="field">
+                <span>Name</span>
+                <input type="text" name="name" required autocomplete="name" placeholder="Your name" />
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input type="email" name="email" required autocomplete="email" placeholder="you@email.com" />
+              </label>
+              <label class="field">
+                <span>Message</span>
+                <textarea name="message" rows="4" required placeholder="What are you after?"></textarea>
+              </label>
+              <button type="submit" class="btn-submit">Send message</button>
+            </form>
 
           </div>
 
