@@ -307,3 +307,28 @@ body::before {
   .np-art { width: 36px; height: 36px; }
   .player-now { gap: 10px; }
 }
+
+
+/* —— PHUNK CULT download password modal —— */
+.download-modal[hidden] { display: none; }
+.download-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; }
+.download-modal__backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: download-fade-in 0.18s ease both; }
+.download-modal__panel { position: relative; width: min(100%, 420px); padding: 34px 32px 25px; border: 1px solid rgba(253, 181, 21, 0.45); border-radius: 14px; background: #07110b; color: #fffde0; text-align: center; box-shadow: 0 24px 90px rgba(0, 0, 0, 0.65); animation: download-panel-in 0.22s ease both; }
+.download-modal__close { position: absolute; top: 10px; right: 13px; width: 32px; height: 32px; border: 0; background: transparent; color: rgba(255, 253, 224, 0.65); font: inherit; font-size: 25px; cursor: pointer; }
+.download-modal__close:hover { color: var(--accent); }
+.download-modal__mark { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 15px; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-size: 14px; font-weight: 900; letter-spacing: -1px; }
+.download-modal__eyebrow { margin: 0 0 9px; color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: 2.2px; }
+.download-modal__panel h2 { margin: 0; color: #fffde0; font-size: clamp(23px, 6vw, 29px); font-weight: 900; letter-spacing: 1px; }
+.download-modal__copy { margin: 10px 0 24px; color: rgba(255, 253, 224, 0.62); font-size: 12px; line-height: 1.6; }
+.download-modal__form { display: grid; gap: 10px; text-align: left; }
+.download-modal__form label { color: rgba(255, 253, 224, 0.72); font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+.download-modal__form input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid rgba(255, 253, 224, 0.2); border-radius: 7px; outline: none; background: #020704; color: #fffde0; font: inherit; font-size: 14px; }
+.download-modal__form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(253, 181, 21, 0.12); }
+.download-modal__form input::placeholder { color: rgba(255, 253, 224, 0.3); }
+.download-modal__error { min-height: 16px; margin: 0; color: #ff8b76; font-size: 11px; }
+.download-modal__submit { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border: 0; border-radius: 7px; background: var(--accent); color: #080b06; font: inherit; font-size: 11px; font-weight: 900; letter-spacing: 1px; cursor: pointer; transition: background 0.18s ease, transform 0.18s ease; }
+.download-modal__submit:hover { transform: translateY(-1px); background: var(--accent-hot); }
+.download-modal__foot { margin: 21px 0 0; color: rgba(255, 253, 224, 0.32); font-size: 8px; font-weight: 800; letter-spacing: 2px; }
+@keyframes download-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes download-panel-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 480px) { .download-modal__panel { padding: 30px 22px 22px; } }
