@@ -30,6 +30,13 @@ create table if not exists public.tracks (
 alter table public.tracks enable row level security;
 alter table public.phunk_admins enable row level security;
 
+-- Table privileges are separate from RLS policies; grant the roles the
+-- basic SQL privileges that their RLS policies then restrict.
+grant usage on schema public to anon, authenticated;
+grant select on public.tracks to anon, authenticated;
+grant insert, update, delete on public.tracks to authenticated;
+grant select, insert, update, delete on public.phunk_admins to authenticated;
+
 create or replace function public.is_phunk_admin()
 returns boolean
 language sql
