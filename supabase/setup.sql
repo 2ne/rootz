@@ -8,7 +8,7 @@ create table if not exists public.phunk_admins (
 );
 
 insert into public.phunk_admins (user_id)
-values ('YOUR_AUTH_USER_UUID')
+values ('b9adeda7-b25e-45ed-843a-f0f7405974f4')
 on conflict (user_id) do nothing;
 
 create table if not exists public.tracks (
