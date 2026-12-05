@@ -432,8 +432,11 @@
   audio.addEventListener("timeupdate", () => {
     if (!audio.duration || seeking) return;
     seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
-    seek.style.setProperty("--progress", `${(audio.currentTime / audio.duration) * 100}%`);
-    if (waveform) waveform.setAttribute("aria-valuenow", String(Math.round((audio.currentTime / audio.duration) * 100)));
+    const progress = Math.max(0, Math.min(100, (audio.currentTime / audio.duration) * 100));
+    seek.style.setProperty("--progress", `${progress}%`);
+    const playingRow = trackList.querySelector(`.track-row[data-index="${index}"]`);
+    if (playingRow) playingRow.style.setProperty("--track-progress", `${progress}%`);
+    if (waveform) waveform.setAttribute("aria-valuenow", String(Math.round(progress)));
     timeCurrent.textContent = formatTime(audio.currentTime);
   });
 
