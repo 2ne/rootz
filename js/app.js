@@ -241,8 +241,13 @@
     return `${m}:${String(s).padStart(2, "0")}`;
   }
 
+  function displayGenre(genre) {
+    const value = String(genre || "WEST COAST").trim().toUpperCase();
+    return value === "FUNK" ? "PHUNK" : value;
+  }
+
   function trackVibe(track) {
-    return String(track.genre || "WEST COAST").trim().toUpperCase();
+    return displayGenre(track.genre);
   }
 
   function setupVibeFilter() {
@@ -285,7 +290,7 @@
               <div class="track-artist">${track.artist}</div>
             </div>
             <div class="col-duration" role="cell">${track.duration}</div>
-            <div class="col-genre" role="cell">${track.genre || "WEST COAST"}</div>
+            <div class="col-genre" role="cell">${displayGenre(track.genre)}</div>
             <div class="col-bpm" role="cell">${track.bpm}</div>
             <div class="col-key" role="cell">${track.key}</div>
             <div class="col-download" role="cell">
