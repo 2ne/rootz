@@ -375,8 +375,8 @@
     }
   }
 
-  let downloadsUnlocked = false;
   let pendingDownload = null;
+  let authorizedDownload = null;
   const downloadModal = document.createElement("div");
   downloadModal.className = "download-modal";
   downloadModal.hidden = true;
@@ -425,10 +425,12 @@
   downloadForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (downloadInput.value === String(config.downloadPassword || "")) {
-      downloadsUnlocked = true;
       const link = pendingDownload;
       closeDownloadModal();
-      if (link) link.click();
+      if (link) {
+        authorizedDownload = link;
+        link.click();
+      }
     } else {
       downloadError.textContent = "That password doesn't open this vault. Try again.";
       downloadInput.select();
@@ -438,7 +440,10 @@
   trackList.addEventListener("click", (event) => {
     const downloadLink = event.target.closest(".track-download");
     if (downloadLink) {
-      if (downloadsUnlocked) return;
+      if (authorizedDownload === downloadLink) {
+        authorizedDownload = null;
+        return;
+      }
       event.preventDefault();
       openDownloadModal(downloadLink);
       return;
