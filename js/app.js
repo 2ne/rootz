@@ -281,7 +281,8 @@
   }
 
   function renderSocials() {
-    const socials = config.socials && config.socials.length ? config.socials : defaultSocials;\n    socialLinks.innerHTML = socials
+    const socials = config.socials && config.socials.length ? config.socials : defaultSocials;
+    socialLinks.innerHTML = socials
       .map((item) => {
         const icon = socialIcons[item.icon] || socialIcons.instagram;
         return `
