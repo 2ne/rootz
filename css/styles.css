@@ -110,16 +110,6 @@ body::before {
   height: 84px;
   object-fit: contain;
 }
-.nyan-rainbow {
-  position: absolute;
-  top: 53px;
-  right: calc(100% - 28px);
-  width: calc(100vw + 188px);
-  height: 16px;
-  border-radius: 999px;
-  background: linear-gradient(to bottom, #ff3434 0 16.66%, #ffad28 16.66% 33.33%, #fff044 33.33% 50%, #45dc62 50% 66.66%, #36bfff 66.66% 83.33%, #a64cff 83.33% 100%);
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
-}
 .nyan-bubble {
   position: absolute;
   top: -22px;
