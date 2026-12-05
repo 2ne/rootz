@@ -531,6 +531,7 @@
   }
 
   setupShare();
+  setupVibeFilter();
   renderTracks();
   renderSocials();
   drawWaveform();
