@@ -203,6 +203,7 @@ body::before {
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
 .btn-submit { grid-column: 1 / -1; justify-self: center; padding: 14px 22px; border: 0; border-radius: 8px; background: var(--accent); color: #000; font: inherit; font-size: 12px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: background 0.15s ease; }
 .btn-submit:hover { background: var(--accent-hot); }
+.form-status { grid-column: 1 / -1; margin: 4px 0 0; text-align: center; }
 .social-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .social-links a { display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 10px; background: var(--row); color: var(--text); text-decoration: none; font-size: 12px; font-weight: 700; text-transform: uppercase; transition: transform 0.15s ease; }
 .social-links a:hover { transform: translateY(-1px); }
