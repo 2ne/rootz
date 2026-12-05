@@ -1,5 +1,5 @@
 -- PHUNK CULT music vault: run this whole script in Supabase SQL Editor.
--- Replace YOUR_AUTH_USER_UUID with the ID shown under Authentication > Users.
+-- Replace b9adeda7-b25e-45ed-843a-f0f7405974f4 with the ID shown under Authentication > Users.
 
 create extension if not exists pgcrypto;
 
