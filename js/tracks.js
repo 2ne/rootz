@@ -11,7 +11,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/art-1.svg",
+    art: "assets/art/1.jpg",
   },
   {
     id: "fly-2",
@@ -21,7 +21,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/art-1.svg",
+    art: "assets/art/1.jpg",
   },
   {
     id: "fly-3",
@@ -31,7 +31,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/art-1.svg",
+    art: "assets/art/1.jpg",
   },
   {
     id: "fly-4",
@@ -41,7 +41,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/art-1.svg",
+    art: "assets/art/1.jpg",
   },
   {
     id: "fly-5",
@@ -51,7 +51,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/art-1.svg",
+    art: "assets/art/1.jpg",
   },
   {
     id: "fly-6",
@@ -61,7 +61,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/art-1.svg",
+    art: "assets/art/1.jpg",
   },
   {
     id: "fly-7",
@@ -71,7 +71,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/art-1.svg",
+    art: "assets/art/1.jpg",
   },
   {
     id: "fly-8",
@@ -81,7 +81,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/art-1.svg",
+    art: "assets/art/1.jpg",
   },
   {
     id: "fly-9",
@@ -91,7 +91,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/art-1.svg",
+    art: "assets/art/1.jpg",
   },
   {
     id: "fly-10",
@@ -101,7 +101,7 @@ window.ROOTS_TRACKS = [
     bpm: 168,
     key: "N/A",
     src: "assets/music/FLY - 168 BPM.mp3",
-    art: "assets/art/art-1.svg",
+    art: "assets/art/1.jpg",
   }
 ];
 
