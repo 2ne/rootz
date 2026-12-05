@@ -35,6 +35,19 @@
   const shareMenu = document.getElementById("share-menu");
   const shareCopy = document.getElementById("share-copy");
   const discordLink = document.getElementById("discord-link");
+  const joinFlyout = document.getElementById("join-flyout");
+  const joinToggle = joinFlyout?.querySelector(".join-eye-toggle");
+  const joinFlyer = document.getElementById("join-flyer");
+  const joinClose = joinFlyout?.querySelector(".join-flyer-close");
+  const setJoinOpen = (open) => {
+    if (!joinFlyout || !joinToggle || !joinFlyer) return;
+    joinFlyout.classList.toggle("is-open", open);
+    joinToggle.setAttribute("aria-expanded", String(open));
+    joinFlyer.setAttribute("aria-hidden", String(!open));
+  };
+  joinToggle?.addEventListener("click", () => setJoinOpen(!joinFlyout.classList.contains("is-open")));
+  joinClose?.addEventListener("click", () => setJoinOpen(false));
+
   const waveformContext = waveform ? waveform.getContext("2d") : null;
 
   let audioContext = null;
