@@ -500,14 +500,24 @@
     btnRepeat.setAttribute("aria-pressed", String(repeat));
   });
 
+  function updateMuteButton() {
+    const muted = audio.muted || audio.volume === 0;
+    btnMute.setAttribute("aria-label", muted ? "Unmute" : "Mute");
+    btnMute.setAttribute("title", muted ? "Unmute" : "Mute");
+    btnMute.innerHTML = muted
+      ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.74 2.5-2.26 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+  }
+
   btnMute.addEventListener("click", () => {
     audio.muted = !audio.muted;
-    btnMute.setAttribute("aria-label", audio.muted ? "Unmute" : "Mute");
+    updateMuteButton();
   });
 
   volume.addEventListener("input", () => {
     audio.volume = Number(volume.value);
     audio.muted = audio.volume === 0;
+    updateMuteButton();
   });
 
   seek.addEventListener("pointerdown", () => {
@@ -635,6 +645,7 @@
     renderSocials();
     drawWaveform();
     audio.volume = Number(volume.value);
+    updateMuteButton();
     if (tracks.length) loadTrack(0);
   }
   initializeVault();
