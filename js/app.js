@@ -344,6 +344,9 @@
     trackList.querySelectorAll(".track-row").forEach((row) => row.style.setProperty("--track-progress", "0%"));
     index = ((i % tracks.length) + tracks.length) % tracks.length;
     const track = tracks[index];
+    // Supabase audio is cross-origin. Allow it through Web Audio so the analyser
+    // does not turn cross-origin media into silence.
+    audio.crossOrigin = "anonymous";
     audio.src = track.src;
     updateNowPlaying();
     timeCurrent.textContent = "0:00";
