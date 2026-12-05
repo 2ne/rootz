@@ -1,5 +1,5 @@
 (() => {
-  const tracks = Array.isArray(window.ROOTS_TRACKS) ? window.ROOTS_TRACKS : [];
+  let tracks = Array.isArray(window.ROOTS_TRACKS) ? [...window.ROOTS_TRACKS] : [];
   const defaultSocials = [
     { icon: "twitch", label: "Twitch", href: "https://www.twitch.tv/strangesoul_" },
     { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/strangesoulmusic/" },
@@ -601,11 +601,39 @@
     });
   }
 
-  setupShare();
-  setupVibeFilter();
-  renderTracks();
-  renderSocials();
-  drawWaveform();
-  audio.volume = Number(volume.value);
-  if (tracks.length) loadTrack(0);
+  async function loadPublishedTracks() {
+    const settings = window.PHUNK_SUPABASE;
+    if (!settings || !window.supabase) return;
+    try {
+      const client = window.supabase.createClient(settings.url, settings.key);
+      const { data, error } = await client.from("tracks")
+        .select("id,title,artist,duration_seconds,bpm,musical_key,genre,audio_path,artwork_path")
+        .eq("is_published", true).order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      if (!data || !data.length) return;
+      tracks = data.map((item) => ({
+        id: item.id, title: item.title, artist: item.artist || "Strange Soul",
+        duration: formatTime(Number(item.duration_seconds) || 0),
+        bpm: item.bpm ?? "—", key: item.musical_key || "—",
+        genre: item.genre || "WEST COAST",
+        src: client.storage.from("music").getPublicUrl(item.audio_path).data.publicUrl,
+        art: item.artwork_path ? client.storage.from("artwork").getPublicUrl(item.artwork_path).data.publicUrl : "assets/album-art/art-1.svg",
+      }));
+    } catch (error) {
+      console.warn("PHUNK CULT couldn't load the online vault; using the local catalogue.", error);
+    }
+  }
+
+  async function initializeVault() {
+    await loadPublishedTracks();
+    setupShare();
+    setupVibeFilter();
+    renderTracks();
+    renderSocials();
+    drawWaveform();
+    audio.volume = Number(volume.value);
+    if (tracks.length) loadTrack(0);
+  }
+  initializeVault();
 })();
