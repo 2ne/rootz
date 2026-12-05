@@ -295,7 +295,9 @@ body::before {
   .logo-waveform { height: 38px; }
   .avatar { width: 104px; height: 104px; }
   .page { width: calc(100% - 20px); }
-  .track-head, .track-row { grid-template-columns: 44px minmax(0, 1fr) 42px 88px 32px 28px 28px; column-gap: 8px; }
+  .track-head, .track-row { grid-template-columns: 44px minmax(0, 1fr) 42px 28px; column-gap: 8px; }
+  .track-head > .col-genre, .track-head > .col-bpm, .track-head > .col-key,
+  .track-row > .col-genre, .track-row > .col-bpm, .track-row > .col-key { display: none; }
   .track-head { font-size: 10px; padding: 0 6px 6px; }
   .lbl-long { display: none; }
   .lbl-short { display: inline; }
