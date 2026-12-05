@@ -56,7 +56,7 @@
     catalogue = data || [];
     document.getElementById("track-count").textContent = catalogue.length + " TRACKS";
     trackList.innerHTML = catalogue.length ? catalogue.map((track, position) => {
-      const art = track.artwork_path ? publicUrl("artwork", track.artwork_path) : "assets/album-art/art-1.svg";
+      const art = track.artwork_path ? publicUrl("artwork", track.artwork_path) : "assets/album-art/tha-slime.jpg";
       return '<article class="admin-track" draggable="true" data-track-id="' + track.id + '">' +
         '<button class="admin-drag-handle" type="button" data-action="drag-handle" aria-label="Drag to reorder ' + safe(track.title) + '" title="Drag to reorder">⠿</button>' +
         '<img src="' + safe(art) + '" alt="">' +
@@ -101,7 +101,7 @@
   function renderCatalogue() {
     document.getElementById("track-count").textContent = catalogue.length + " TRACKS";
     trackList.innerHTML = catalogue.length ? catalogue.map((track, position) => {
-      const art = track.artwork_path ? publicUrl("artwork", track.artwork_path) : "assets/album-art/art-1.svg";
+      const art = track.artwork_path ? publicUrl("artwork", track.artwork_path) : "assets/album-art/tha-slime.jpg";
       return '<article class="admin-track" draggable="true" data-track-id="' + track.id + '">' +
         '<button class="admin-drag-handle" type="button" tabindex="-1" aria-hidden="true" title="Drag to reorder">⠿</button>' +
         '<img src="' + safe(art) + '" alt="">' +
