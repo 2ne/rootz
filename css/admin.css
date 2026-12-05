@@ -6,13 +6,3 @@
 /* Preserve the page artwork behind fully opaque admin panels. */
 .admin-body::before{display:block!important;content:""!important;opacity:.35!important}.admin-body .admin-shell{position:relative;z-index:1}.admin-body .admin-panel{background:#000!important;opacity:1!important;}
 
-
-/* Keep the same visible 35mm grain treatment on the Vault Manager. */
-.admin-body > .bg-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  opacity: 0.16;
-  mix-blend-mode: normal;
-  pointer-events: none;
-}
