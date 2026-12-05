@@ -98,46 +98,46 @@ body::before {
   z-index: 1000;
   top: 42%;
   left: 0;
-  width: 160px;
-  height: 100px;
+  width: 640px;
+  height: 400px;
   pointer-events: none;
 }
 .nyan-flight img {
   position: absolute;
-  top: 20px;
+  top: 80px;
   left: 0;
-  width: 140px;
-  height: 84px;
+  width: 560px;
+  height: 336px;
   object-fit: contain;
 }
 .nyan-bubble {
   position: absolute;
-  top: -22px;
-  left: 92px;
+  top: -88px;
+  left: 368px;
   z-index: 2;
-  padding: 8px 13px;
-  border: 1px solid var(--accent);
-  border-radius: 14px 14px 14px 4px;
+  padding: 32px 52px;
+  border: 4px solid var(--accent);
+  border-radius: 56px 56px 56px 16px;
   background: #fffde0;
   color: #000;
-  font-size: 13px;
+  font-size: 52px;
   font-weight: 800;
   letter-spacing: 0;
   line-height: 1;
   white-space: nowrap;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
   animation: nyan-bubble-pop 0.35s ease-out both;
 }
 .nyan-bubble::after {
   content: "";
   position: absolute;
-  left: 8px;
-  bottom: -6px;
-  width: 10px;
-  height: 10px;
+  left: 32px;
+  bottom: -24px;
+  width: 40px;
+  height: 40px;
   background: #fffde0;
-  border-right: 1px solid var(--accent);
-  border-bottom: 1px solid var(--accent);
+  border-right: 4px solid var(--accent);
+  border-bottom: 4px solid var(--accent);
   transform: rotate(45deg);
 }
 @keyframes nyan-bubble-pop {
