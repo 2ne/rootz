@@ -55,19 +55,104 @@
     }
     catalogue = data || [];
     document.getElementById("track-count").textContent = catalogue.length + " TRACKS";
-    trackList.innerHTML = catalogue.length ? catalogue.map((track) => {
+    trackList.innerHTML = catalogue.length ? catalogue.map((track, position) => {
       const art = track.artwork_path ? publicUrl("artwork", track.artwork_path) : "assets/album-art/art-1.svg";
-      return '<article class="admin-track">' +
+      return '<article class="admin-track" draggable="true" data-track-id="' + track.id + '">' +
+        '<button class="admin-drag-handle" type="button" data-action="drag-handle" aria-label="Drag to reorder ' + safe(track.title) + '" title="Drag to reorder">⠿</button>' +
         '<img src="' + safe(art) + '" alt="">' +
         '<div class="admin-track-main"><strong>' + safe(track.title) + '</strong><span>' +
         safe(track.genre) + ' · ' + safe(track.bpm || "—") + ' BPM · ' + (track.is_published ? "PUBLISHED" : "DRAFT") +
         '</span></div><div class="admin-track-actions">' +
+        '<button data-action="up" data-id="' + track.id + '" aria-label="Move ' + safe(track.title) + ' up" ' + (position === 0 ? "disabled" : "") + '>↑</button>' +
+        '<button data-action="down" data-id="' + track.id + '" aria-label="Move ' + safe(track.title) + ' down" ' + (position === catalogue.length - 1 ? "disabled" : "") + '>↓</button>' +
         '<button data-action="edit" data-id="' + track.id + '">EDIT</button>' +
         '<button data-action="publish" data-id="' + track.id + '">' + (track.is_published ? "UNPUBLISH" : "PUBLISH") + '</button>' +
         '<button class="danger" data-action="delete" data-id="' + track.id + '">DELETE</button>' +
         '</div></article>';
     }).join("") : '<p class="admin-empty">Your vault is empty. Upload your first track above.</p>';
   }
+
+  let draggedTrackId = null;
+  async function saveTrackOrder() {
+    uploadStatus.textContent = "Saving track order…";
+    const updates = await Promise.all(catalogue.map((track, position) =>
+      client.from("tracks").update({ sort_order: (position + 1) * 10 }).eq("id", track.id)
+    ));
+    const failed = updates.find(result => result.error);
+    if (failed) {
+      uploadStatus.textContent = "Couldn't save the new order: " + failed.error.message;
+      await loadCatalogue();
+      return;
+    }
+    catalogue.forEach((track, position) => { track.sort_order = (position + 1) * 10; });
+    uploadStatus.textContent = "Track order saved — the public vault will use this order.";
+  }
+
+  async function moveTrack(trackId, offset) {
+    const from = catalogue.findIndex(track => track.id === trackId);
+    const to = from + offset;
+    if (from < 0 || to < 0 || to >= catalogue.length) return;
+    const [track] = catalogue.splice(from, 1);
+    catalogue.splice(to, 0, track);
+    renderCatalogue();
+    await saveTrackOrder();
+  }
+
+  function renderCatalogue() {
+    document.getElementById("track-count").textContent = catalogue.length + " TRACKS";
+    trackList.innerHTML = catalogue.length ? catalogue.map((track, position) => {
+      const art = track.artwork_path ? publicUrl("artwork", track.artwork_path) : "assets/album-art/art-1.svg";
+      return '<article class="admin-track" draggable="true" data-track-id="' + track.id + '">' +
+        '<button class="admin-drag-handle" type="button" tabindex="-1" aria-hidden="true" title="Drag to reorder">⠿</button>' +
+        '<img src="' + safe(art) + '" alt="">' +
+        '<div class="admin-track-main"><strong>' + safe(track.title) + '</strong><span>' +
+        safe(track.genre) + ' · ' + safe(track.bpm || "—") + ' BPM · ' + (track.is_published ? "PUBLISHED" : "DRAFT") +
+        '</span></div><div class="admin-track-actions">' +
+        '<button data-action="up" data-id="' + track.id + '" aria-label="Move ' + safe(track.title) + ' up" ' + (position === 0 ? "disabled" : "") + '>↑</button>' +
+        '<button data-action="down" data-id="' + track.id + '" aria-label="Move ' + safe(track.title) + ' down" ' + (position === catalogue.length - 1 ? "disabled" : "") + '>↓</button>' +
+        '<button data-action="edit" data-id="' + track.id + '">EDIT</button>' +
+        '<button data-action="publish" data-id="' + track.id + '">' + (track.is_published ? "UNPUBLISH" : "PUBLISH") + '</button>' +
+        '<button class="danger" data-action="delete" data-id="' + track.id + '">DELETE</button>' +
+        '</div></article>';
+    }).join("") : '<p class="admin-empty">Your vault is empty. Upload your first track above.</p>';
+  }
+
+  trackList.addEventListener("dragstart", event => {
+    const row = event.target.closest(".admin-track");
+    if (!row) return;
+    draggedTrackId = row.dataset.trackId;
+    row.classList.add("is-dragging");
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", draggedTrackId);
+  });
+  trackList.addEventListener("dragover", event => {
+    const row = event.target.closest(".admin-track");
+    if (!row || !draggedTrackId || row.dataset.trackId === draggedTrackId) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    trackList.querySelectorAll(".admin-track").forEach(item => item.classList.remove("drag-before","drag-after"));
+    const after = event.clientY > row.getBoundingClientRect().top + row.getBoundingClientRect().height / 2;
+    row.classList.add(after ? "drag-after" : "drag-before");
+  });
+  trackList.addEventListener("drop", async event => {
+    const row = event.target.closest(".admin-track");
+    if (!row || !draggedTrackId || row.dataset.trackId === draggedTrackId) return;
+    event.preventDefault();
+    const from = catalogue.findIndex(track => track.id === draggedTrackId);
+    let to = catalogue.findIndex(track => track.id === row.dataset.trackId);
+    const after = event.clientY > row.getBoundingClientRect().top + row.getBoundingClientRect().height / 2;
+    const [track] = catalogue.splice(from, 1);
+    if (from < to && !after) to--;
+    if (after) to++;
+    catalogue.splice(Math.max(0, Math.min(to, catalogue.length)), 0, track);
+    draggedTrackId = null;
+    renderCatalogue();
+    await saveTrackOrder();
+  });
+  trackList.addEventListener("dragend", () => {
+    draggedTrackId = null;
+    trackList.querySelectorAll(".admin-track").forEach(row => row.classList.remove("is-dragging","drag-before","drag-after"));
+  });
 
   function resetEditor() {
     trackForm.reset();
@@ -87,6 +172,8 @@
     if (!button) return;
     const track = catalogue.find((item) => item.id === button.dataset.id);
     if (!track) return;
+    if (button.dataset.action === "up") { await moveTrack(track.id, -1); return; }
+    if (button.dataset.action === "down") { await moveTrack(track.id, 1); return; }
     if (button.dataset.action === "edit") {
       trackForm.elements.id.value = track.id;
       trackForm.elements.title.value = track.title;
