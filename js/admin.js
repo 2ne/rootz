@@ -18,6 +18,10 @@
   const safe = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[char]));
+  const displayGenre = (genre) => {
+    const value = String(genre || "").trim().toUpperCase();
+    return value === "FUNK" ? "PHUNK" : value;
+  };
   const slug = (value) => String(value || "track").normalize("NFKD").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").toLowerCase();
   const publicUrl = (bucket, path) => client.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 
@@ -61,7 +65,7 @@
         '<button class="admin-drag-handle" type="button" data-action="drag-handle" aria-label="Drag to reorder ' + safe(track.title) + '" title="Drag to reorder">⠿</button>' +
         '<img src="' + safe(art) + '" alt="">' +
         '<div class="admin-track-main"><strong>' + safe(track.title) + '</strong><span>' +
-        safe(track.genre) + ' · ' + safe(track.bpm || "—") + ' BPM · ' + (track.is_published ? "PUBLISHED" : "DRAFT") +
+        safe(displayGenre(track.genre)) + ' · ' + safe(track.bpm || "—") + ' BPM · ' + (track.is_published ? "PUBLISHED" : "DRAFT") +
         '</span></div><div class="admin-track-actions">' +
         '<button data-action="up" data-id="' + track.id + '" aria-label="Move ' + safe(track.title) + ' up" ' + (position === 0 ? "disabled" : "") + '>↑</button>' +
         '<button data-action="down" data-id="' + track.id + '" aria-label="Move ' + safe(track.title) + ' down" ' + (position === catalogue.length - 1 ? "disabled" : "") + '>↓</button>' +
@@ -106,7 +110,7 @@
         '<button class="admin-drag-handle" type="button" tabindex="-1" aria-hidden="true" title="Drag to reorder">⠿</button>' +
         '<img src="' + safe(art) + '" alt="">' +
         '<div class="admin-track-main"><strong>' + safe(track.title) + '</strong><span>' +
-        safe(track.genre) + ' · ' + safe(track.bpm || "—") + ' BPM · ' + (track.is_published ? "PUBLISHED" : "DRAFT") +
+        safe(displayGenre(track.genre)) + ' · ' + safe(track.bpm || "—") + ' BPM · ' + (track.is_published ? "PUBLISHED" : "DRAFT") +
         '</span></div><div class="admin-track-actions">' +
         '<button data-action="up" data-id="' + track.id + '" aria-label="Move ' + safe(track.title) + ' up" ' + (position === 0 ? "disabled" : "") + '>↑</button>' +
         '<button data-action="down" data-id="' + track.id + '" aria-label="Move ' + safe(track.title) + ' down" ' + (position === catalogue.length - 1 ? "disabled" : "") + '>↓</button>' +
@@ -180,7 +184,7 @@
       trackForm.elements.artist.value = track.artist;
       trackForm.elements.bpm.value = track.bpm ?? "";
       trackForm.elements.musical_key.value = track.musical_key || "";
-      trackForm.elements.genre.value = track.genre || "";
+      trackForm.elements.genre.value = displayGenre(track.genre);
       trackForm.elements.is_published.checked = track.is_published;
       trackForm.elements.audio.required = false;
       document.getElementById("editor-heading").textContent = "EDIT TRACK";
@@ -385,7 +389,7 @@
         artist: String(form.get("artist") || "Strange Soul").trim(),
         bpm: form.get("bpm") ? Number(form.get("bpm")) : null,
         musical_key: String(form.get("musical_key") || "").trim() || null,
-        genre: String(form.get("genre") || "WEST COAST").trim().toUpperCase(),
+        genre: displayGenre(String(form.get("genre") || "WEST COAST").trim()),
         is_published: form.get("is_published") === "on",
       };
       if (hasAudio) {
