@@ -376,20 +376,71 @@
   }
 
   let downloadsUnlocked = false;
+  let pendingDownload = null;
+  const downloadModal = document.createElement("div");
+  downloadModal.className = "download-modal";
+  downloadModal.hidden = true;
+  downloadModal.innerHTML = `
+    <div class="download-modal__backdrop" data-download-close></div>
+    <section class="download-modal__panel" role="dialog" aria-modal="true" aria-labelledby="download-modal-title" aria-describedby="download-modal-copy">
+      <button class="download-modal__close" type="button" aria-label="Close" data-download-close>&times;</button>
+      <div class="download-modal__mark" aria-hidden="true">PC</div>
+      <p class="download-modal__eyebrow">PHUNK CULT // THE VAULT</p>
+      <h2 id="download-modal-title">ACCESS REQUIRED</h2>
+      <p id="download-modal-copy" class="download-modal__copy">This download is locked. Enter the vault password to continue.</p>
+      <form class="download-modal__form">
+        <label for="download-password">VAULT PASSWORD</label>
+        <input id="download-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required />
+        <p class="download-modal__error" role="alert" aria-live="polite"></p>
+        <button class="download-modal__submit" type="submit">UNLOCK DOWNLOAD <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="download-modal__foot">GOOD MUSIC. NO SHORTCUTS.</p>
+    </section>
+  `;
+  document.body.appendChild(downloadModal);
+  const downloadForm = downloadModal.querySelector(".download-modal__form");
+  const downloadInput = downloadModal.querySelector("#download-password");
+  const downloadError = downloadModal.querySelector(".download-modal__error");
+
+  function closeDownloadModal() {
+    downloadModal.hidden = true;
+    pendingDownload = null;
+    downloadForm.reset();
+    downloadError.textContent = "";
+  }
+
+  function openDownloadModal(link) {
+    pendingDownload = link;
+    downloadModal.hidden = false;
+    downloadError.textContent = "";
+    window.requestAnimationFrame(() => downloadInput.focus());
+  }
+
+  downloadModal.addEventListener("click", (event) => {
+    if (event.target.closest("[data-download-close]")) closeDownloadModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !downloadModal.hidden) closeDownloadModal();
+  });
+  downloadForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (downloadInput.value === String(config.downloadPassword || "")) {
+      downloadsUnlocked = true;
+      const link = pendingDownload;
+      closeDownloadModal();
+      if (link) link.click();
+    } else {
+      downloadError.textContent = "That password doesn't open this vault. Try again.";
+      downloadInput.select();
+    }
+  });
 
   trackList.addEventListener("click", (event) => {
     const downloadLink = event.target.closest(".track-download");
     if (downloadLink) {
       if (downloadsUnlocked) return;
       event.preventDefault();
-      const enteredPassword = window.prompt("PHUNK CULT DOWNLOADS — Enter the vault password");
-      if (enteredPassword === null) return;
-      if (enteredPassword === String(config.downloadPassword || "")) {
-        downloadsUnlocked = true;
-        downloadLink.click();
-      } else {
-        window.alert("Wrong password. The vault stays locked.");
-      }
+      openDownloadModal(downloadLink);
       return;
     }
     const playBtn = event.target.closest("[data-play-index]");
