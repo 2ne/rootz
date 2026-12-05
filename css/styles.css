@@ -216,7 +216,7 @@ body::before {
 .discord-link:hover .discord-icon, .discord-link:focus-visible .discord-icon { transform: translateY(-1px); }
 .share-widget { right: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .share-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; line-height: 0; border: 1px solid var(--accent); border-radius: 50%; background: var(--accent); color: #000; cursor: pointer; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, transform 0.18s ease; }
-.share-toggle svg { display: block; width: 20px; height: 20px; margin: 0; }
+.share-toggle svg { display: block; width: 20px; height: 20px; margin: 0; transform: translateX(-5px); }
 .share-toggle:hover, .share-toggle:focus-visible, .share-toggle[aria-expanded="true"] { color: #000; border-color: var(--accent-hot); background: var(--accent-hot); transform: translateY(-2px); }
 .share-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; min-width: 220px; padding: 8px; border: 1px solid rgba(255, 253, 224, 0.14); border-radius: 10px; background: #000; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35); }
 .share-menu a, .share-menu button { padding: 9px 10px; border: 0; border-radius: 6px; background: transparent; color: #fffde0; font: inherit; font-size: 11px; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer; }
