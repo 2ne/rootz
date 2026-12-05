@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20261205-download-modal-fit">
-  <link rel="stylesheet" href="css/admin.css?v=20261205-vault-manager">
+  <link rel="stylesheet" href="css/admin.css?v=20261205-track-reorder">
 </head>
 <body class="admin-body">
   <main class="admin-shell">
@@ -48,13 +48,13 @@
         <p class="admin-hint">When editing a track, leave the MP3 or artwork field empty to keep the existing file.</p>
       </section>
       <section class="admin-panel">
-        <div class="admin-toolbar"><h2>THE CATALOGUE</h2><span id="track-count" class="admin-kicker"></span></div>
+        <div class="admin-toolbar"><div><h2>THE CATALOGUE</h2><p class="admin-hint">Drag tracks to reorder them, or use the ↑ ↓ buttons. Changes save automatically.</p></div><span id="track-count" class="admin-kicker"></span></div>
         <div id="admin-track-list" class="admin-track-list"><p>Loading tracks…</p></div>
       </section>
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js?v=20261205-vault-manager"></script>
-  <script src="js/admin.js?v=20261205-auto-audio-analysis"></script>
+  <script src="js/admin.js?v=20261205-track-reorder"></script>
 </body>
 </html>
