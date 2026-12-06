@@ -58,18 +58,20 @@ body::before {
 .logo-waveform:focus-visible { filter: drop-shadow(0 0 4px rgba(253, 181, 21, 0.7)); }
 .site-header .social-links { position: fixed; z-index: 15; top: 22px; right: 24px; left: auto; gap: 18px; align-items: center; }
 .site-brand { position: fixed; z-index: 15; top: 16px; left: 24px; display: block; color: var(--text); font-family: "Rafaella", var(--font); font-size: 32.4px; font-weight: 400; line-height: 1.15; text-decoration: none; white-space: nowrap; transition: transform 0.18s ease; }
-.site-brand .brand-letter { display: inline-block; }
-.site-brand:hover .brand-letter, .site-brand:focus-visible .brand-letter { animation: brand-letter-cycle 4.8s linear infinite; }
-.site-brand:hover .brand-letter:nth-of-type(1), .site-brand:focus-visible .brand-letter:nth-of-type(1) { color: #61259f; animation-delay: 0s; }
-.site-brand:hover .brand-letter:nth-of-type(2), .site-brand:focus-visible .brand-letter:nth-of-type(2) { color: #0082cd; animation-delay: -.53s; }
-.site-brand:hover .brand-letter:nth-of-type(3), .site-brand:focus-visible .brand-letter:nth-of-type(3) { color: #00af40; animation-delay: -1.06s; }
-.site-brand:hover .brand-letter:nth-of-type(4), .site-brand:focus-visible .brand-letter:nth-of-type(4) { color: #fbdd01; animation-delay: -1.59s; }
-.site-brand:hover .brand-letter:nth-of-type(5), .site-brand:focus-visible .brand-letter:nth-of-type(5) { color: #e31d1a; animation-delay: -2.12s; }
-.site-brand:hover .brand-letter:nth-of-type(6), .site-brand:focus-visible .brand-letter:nth-of-type(6) { color: #61259f; animation-delay: -2.65s; }
-.site-brand:hover .brand-letter:nth-of-type(7), .site-brand:focus-visible .brand-letter:nth-of-type(7) { color: #0082cd; animation-delay: -3.18s; }
-.site-brand:hover .brand-letter:nth-of-type(8), .site-brand:focus-visible .brand-letter:nth-of-type(8) { color: #00af40; animation-delay: -3.71s; }
-.site-brand:hover .brand-letter:nth-of-type(9), .site-brand:focus-visible .brand-letter:nth-of-type(9) { color: #fbdd01; animation-delay: -4.24s; }
-@keyframes brand-letter-cycle { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+.site-brand .brand-letter { display: inline-block; color: transparent; -webkit-text-fill-color: transparent; background-image: linear-gradient(90deg, #61259f 0%, #0082cd 25%, #00af40 50%, #fbdd01 75%, #e31d1a 100%); background-size: 900% 100%; background-clip: text; -webkit-background-clip: text; background-position: var(--rainbow-position, 0%) 50%; }
+.site-brand:hover .brand-letter, .site-brand:focus-visible .brand-letter { animation: brand-rainbow-flow 3.6s linear infinite, brand-letter-wave 1.65s ease-in-out infinite; }
+.site-brand:hover .brand-letter:nth-of-type(1), .site-brand:focus-visible .brand-letter:nth-of-type(1) { --rainbow-position: 0%; animation-delay: 0s, 0s; }
+.site-brand:hover .brand-letter:nth-of-type(2), .site-brand:focus-visible .brand-letter:nth-of-type(2) { --rainbow-position: 12.5%; animation-delay: -.45s, -.18s; }
+.site-brand:hover .brand-letter:nth-of-type(3), .site-brand:focus-visible .brand-letter:nth-of-type(3) { --rainbow-position: 25%; animation-delay: -.9s, -.36s; }
+.site-brand:hover .brand-letter:nth-of-type(4), .site-brand:focus-visible .brand-letter:nth-of-type(4) { --rainbow-position: 37.5%; animation-delay: -1.35s, -.54s; }
+.site-brand:hover .brand-letter:nth-of-type(5), .site-brand:focus-visible .brand-letter:nth-of-type(5) { --rainbow-position: 50%; animation-delay: -1.8s, -.72s; }
+.site-brand:hover .brand-letter:nth-of-type(6), .site-brand:focus-visible .brand-letter:nth-of-type(6) { --rainbow-position: 62.5%; animation-delay: -2.25s, -.9s; }
+.site-brand:hover .brand-letter:nth-of-type(7), .site-brand:focus-visible .brand-letter:nth-of-type(7) { --rainbow-position: 75%; animation-delay: -2.7s, -1.08s; }
+.site-brand:hover .brand-letter:nth-of-type(8), .site-brand:focus-visible .brand-letter:nth-of-type(8) { --rainbow-position: 87.5%; animation-delay: -3.15s, -1.26s; }
+.site-brand:hover .brand-letter:nth-of-type(9), .site-brand:focus-visible .brand-letter:nth-of-type(9) { --rainbow-position: 100%; animation-delay: -3.6s, -1.44s; }
+@keyframes brand-rainbow-flow { from { background-position: var(--rainbow-position) 50%; } to { background-position: calc(var(--rainbow-position) + 100%) 50%; } }
+@keyframes brand-letter-wave { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.28); } }
+@media (prefers-reduced-motion: reduce) { .site-brand:hover .brand-letter, .site-brand:focus-visible .brand-letter { animation: none; } }
 .site-header .social-links a { padding: 4px; background: transparent; color: #fffde0; border-radius: 0; transition: color 0.18s ease, transform 0.18s ease; }
 .site-header .social-links a:hover, .site-header .social-links a:focus-visible { color: var(--accent); transform: translateY(-2px); opacity: 1; }
 .site-header .social-links a[data-social="twitch"]:hover,
