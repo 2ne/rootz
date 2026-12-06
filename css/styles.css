@@ -350,9 +350,8 @@ body::before {
 }
 
 #connect-heading { position: relative; display: block; width: max-content; max-width: 100%; margin-left: auto; margin-right: auto; overflow: visible; }
-#connect-heading .contact-bounce-ball { position: absolute; z-index: 2; left: 0; top: -11px; width: 10px; height: 10px; border-radius: 50%; background: #fdb515; box-shadow: 0 1px 5px rgba(253,181,21,.55), inset -2px -2px 0 rgba(0,0,0,.16); pointer-events: none; animation: contact-ball-travel 3.6s steps(9, end) infinite, contact-ball-hop .4s ease-in-out infinite; }
-@keyframes contact-ball-travel { from { left: 0; } to { left: calc(100% - 10px); } }
-@keyframes contact-ball-hop { 0%, 100% { top: -5px; } 50% { top: -16px; } }
+ to { left: calc(100% - 10px); } }
+ 50% { top: -16px; } }
 #connect-heading .contact-letter { display: inline-block; transform-origin: center bottom; }
 #connect-heading:hover .contact-letter,
 #connect-heading:focus-visible .contact-letter { animation: contact-letter-wave 1.65s ease-in-out infinite; }
