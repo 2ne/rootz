@@ -439,13 +439,15 @@
   const downloadError = downloadModal.querySelector(".download-modal__error");
   const downloadPanel = downloadModal.querySelector(".download-modal__panel");
 
-  function shakeDownloadModal() {
-    downloadPanel.classList.remove("is-shaking");
+  function playDownloadMotion(className) {
+    downloadPanel.classList.remove("is-opening", "is-shaking");
     void downloadPanel.offsetWidth;
-    downloadPanel.classList.add("is-shaking");
+    downloadPanel.classList.add(className);
   }
   downloadPanel.addEventListener("animationend", (event) => {
-    if (event.animationName === "download-no-no") downloadPanel.classList.remove("is-shaking");
+    if (event.animationName === "download-no-no") {
+      downloadPanel.classList.remove("is-opening", "is-shaking");
+    }
   });
 
   function closeDownloadModal() {
@@ -459,7 +461,7 @@
     pendingDownload = link;
     downloadModal.hidden = false;
     downloadError.textContent = "";
-    shakeDownloadModal();
+    playDownloadMotion("is-opening");
     window.requestAnimationFrame(() => downloadInput.focus());
   }
 
@@ -480,7 +482,7 @@
       }
     } else {
       downloadError.textContent = "That password doesn't open this vault. Try again.";
-      shakeDownloadModal();
+      playDownloadMotion("is-shaking");
       downloadInput.select();
     }
   });
