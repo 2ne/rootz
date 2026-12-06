@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20261205-film-grain-v4">
-  <link rel="stylesheet" href="css/admin.css?v=20261205-vault-film-grain">
+  <link rel="stylesheet" href="css/admin.css?v=20261206-drag-drop">
 </head>
 <body class="admin-body"><main class="admin-shell">
     <a class="admin-back" href="./">← BACK TO THE VAULT</a>
@@ -34,8 +34,15 @@
         <h2 id="editor-heading">ADD A NEW TRACK</h2>
         <form id="track-form" class="admin-form admin-grid">
           <input type="hidden" name="id">
-          <label class="wide">MP3 FILE<input name="audio" type="file" accept="audio/mpeg,.mp3" required><span id="analysis-status" class="admin-hint" role="status">BPM and key will be detected automatically after upload.</span></label>
-          <label class="wide">COVER ART (OPTIONAL)<input name="artwork" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <label class="wide admin-file-drop" data-file-drop>MP3 FILE
+            <span class="admin-drop-prompt"><strong>DROP YOUR MP3 HERE</strong><span class="admin-file-name">Drop an MP3 here, or click to browse.</span></span>
+            <input name="audio" type="file" accept="audio/mpeg,.mp3" required>
+            <span id="analysis-status" class="admin-hint" role="status">BPM and key will be detected automatically after upload.</span>
+          </label>
+          <label class="wide admin-file-drop" data-file-drop>COVER ART (OPTIONAL)
+            <span class="admin-drop-prompt"><strong>DROP ALBUM ART HERE</strong><span class="admin-file-name">Drop cover art here, or click to browse.</span></span>
+            <input name="artwork" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
           <label>TRACK TITLE<input name="title" required maxlength="100" placeholder="Track title"></label>
           <label>ARTIST<input name="artist" value="Strange Soul" required maxlength="100"></label>
           <label>BPM<input name="bpm" type="number" min="1" max="400" placeholder="e.g. 92"></label>
@@ -55,6 +62,6 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js?v=20261205-vault-manager"></script>
-  <script src="js/admin.js?v=20261205-phunk-genre"></script>
+  <script src="js/admin.js?v=20261206-drag-drop"></script>
 </body>
 </html>
