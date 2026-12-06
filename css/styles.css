@@ -58,8 +58,8 @@ body::before {
 .logo-waveform:focus-visible { filter: drop-shadow(0 0 4px rgba(253, 181, 21, 0.7)); }
 .site-header .social-links { position: fixed; z-index: 15; top: 22px; right: 24px; left: auto; gap: 18px; align-items: center; }
 .site-brand { position: fixed; z-index: 15; top: 16px; left: 24px; display: block; color: var(--text); font-family: "Rafaella", var(--font); font-size: 32.4px; font-weight: 400; line-height: 1.15; text-decoration: none; white-space: nowrap; transition: transform 0.18s ease; }
-.site-brand:hover, .site-brand:focus-visible { color: transparent; background: linear-gradient(90deg, #61259f, #0082cd, #00af40, #fbdd01, #e31d1a, #61259f); background-size: 250% 100%; background-position: 250% 50%; background-clip: text; -webkit-background-clip: text; animation: brand-rainbow-sweep 2.2s linear infinite; transform: none; outline: none; }
-@keyframes brand-rainbow-sweep { to { background-position: 0% 50%; } }
+.site-brand:hover, .site-brand:focus-visible { color: transparent; background: repeating-linear-gradient(90deg, #61259f 0%, #0082cd 20%, #00af40 40%, #fbdd01 60%, #e31d1a 80%, #61259f 100%); background-size: 200% 100%; background-position: 0% 50%; background-clip: text; -webkit-background-clip: text; animation: brand-rainbow-sweep 3.2s linear infinite; transform: none; outline: none; }
+@keyframes brand-rainbow-sweep { to { background-position: 100% 50%; } }
 .site-header .social-links a { padding: 4px; background: transparent; color: #fffde0; border-radius: 0; transition: color 0.18s ease, transform 0.18s ease; }
 .site-header .social-links a:hover, .site-header .social-links a:focus-visible { color: var(--accent); transform: translateY(-2px); opacity: 1; }
 .site-header .social-links a[data-social="twitch"]:hover,
