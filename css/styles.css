@@ -275,7 +275,7 @@ body::before {
 /* —— Mobile —— */
 @media (max-width: 640px) {
   .site-header { padding-top: 56px; }
-  .site-header .social-links { position: absolute; top: 14px; right: 12px; left: auto; gap: 14px; }
+  .site-header .social-links { position: absolute; top: 14px; right: 12px; left: auto; gap: 8px; }
   .site-brand { position: absolute; top: 10px; left: 12px; font-size: 26.1px; }
   .site-header .social-icon, .site-header .social-icon svg { width: 20px; height: 20px; }
   .waveform-wrap { width: calc(100vw - 20px); margin-top: 12px; }
