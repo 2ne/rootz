@@ -189,20 +189,48 @@ body::before {
 .corner-link-wrap { position: fixed; z-index: 30; left: 0; top: 50%; width: min(340px, calc(100vw - 52px)); height: 1px; transform: translateY(-50%); pointer-events: none; }
 .join-eye-toggle { position: absolute; z-index: 2; left: 0; top: 50%; display: grid; place-items: center; width: 52px; height: 58px; padding: 7px; border: 0; border-radius: 0 10px 10px 0; background: #07110b; box-shadow: 3px 5px 18px rgba(0,0,0,.4); cursor: pointer; pointer-events: auto; transform: translateY(-50%); transition: background .2s ease; }
 .join-eye-toggle:hover, .join-eye-toggle:focus-visible { background: #142a25; outline: 1px solid rgba(253,181,21,.55); outline-offset: -2px; }
-.join-eye-mark { display: grid; grid-template-columns: repeat(2, 18px); grid-template-rows: repeat(2, 10px); gap: 2px; width: 38px; height: 22px; place-content: center; }
-.join-eye-mark img { display: block; width: 18px; height: 10px; object-fit: fill; transform-origin: center; animation: individual-eye-life 5.6s ease-in-out infinite; }
-.join-eye-mark img:nth-child(2) { animation-delay: -1.4s; }
-.join-eye-mark img:nth-child(3) { animation-delay: -2.8s; }
-.join-eye-mark img:nth-child(4) { animation-delay: -4.2s; }
+.join-eye-mark { display: grid; grid-template-columns: repeat(3, 12px); grid-template-rows: repeat(3, 10px); width: 38px; height: 30px; place-content: center; }
+.join-eye-mark img { display: block; width: 18px; height: 10px; object-fit: fill; transform-origin: center; animation: individual-eye-life 14s linear infinite; }
+.join-eye-mark img:nth-child(1) { grid-column: 2; grid-row: 1; animation-delay: 0s; }
+.join-eye-mark img:nth-child(2) { grid-column: 1; grid-row: 2; animation-delay: -3.5s; }
+.join-eye-mark img:nth-child(3) { grid-column: 3; grid-row: 2; animation-delay: -7s; }
+.join-eye-mark img:nth-child(4) { grid-column: 2; grid-row: 3; animation-delay: -10.5s; }
 @keyframes individual-eye-life {
-  0%, 100% { transform: rotate(0deg) translateY(0) scaleY(1); }
-  10% { transform: rotate(-2deg) translateY(-.5px) scaleY(1); }
-  20% { transform: rotate(2deg) translateY(.5px) scaleY(1); }
-  30%, 72% { transform: rotate(0deg) translateY(0) scaleY(1); }
-  75% { transform: rotate(0deg) translateY(0) scaleY(.08); }
-  78% { transform: rotate(0deg) translateY(0) scaleY(1); }
-  81% { transform: rotate(0deg) translateY(0) scaleY(.08); }
-  84% { transform: rotate(0deg) translateY(0) scaleY(1); }
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scaleY(1); }
+  2% { transform: translate(-.5px, -.3px) rotate(-2deg) scaleY(1); }
+  4% { transform: translate(.5px, .2px) rotate(2deg) scaleY(1); }
+  6% { transform: translate(-.4px, .2px) rotate(-1.7deg) scaleY(1); }
+  8% { transform: translate(.4px, -.2px) rotate(1.7deg) scaleY(1); }
+  10% { transform: translate(-.5px, 0) rotate(-2deg) scaleY(1); }
+  12% { transform: translate(.5px, 0) rotate(2deg) scaleY(1); }
+  14% { transform: translate(-.3px, .2px) rotate(-1.3deg) scaleY(1); }
+  16% { transform: translate(.3px, -.2px) rotate(1.3deg) scaleY(1); }
+  18%, 22% { transform: translate(0, 0) rotate(0deg) scaleY(1); }
+  24% { transform: translate(-.5px, -.2px) rotate(-2deg) scaleY(1); }
+  26% { transform: translate(.5px, .2px) rotate(2deg) scaleY(1); }
+  28% { transform: translate(-.4px, 0) rotate(-1.6deg) scaleY(1); }
+  30% { transform: translate(.4px, 0) rotate(1.6deg) scaleY(1); }
+  32% { transform: translate(-.3px, .2px) rotate(-1deg) scaleY(1); }
+  34% { transform: translate(.3px, -.2px) rotate(1deg) scaleY(1); }
+  36%, 40% { transform: translate(0, 0) rotate(0deg) scaleY(1); }
+  42% { transform: translate(-.5px, -.2px) rotate(-2deg) scaleY(1); }
+  44% { transform: translate(.5px, .2px) rotate(2deg) scaleY(1); }
+  46% { transform: translate(-.4px, 0) rotate(-1.5deg) scaleY(1); }
+  48% { transform: translate(.4px, 0) rotate(1.5deg) scaleY(1); }
+  50% { transform: translate(-.3px, .2px) rotate(-1deg) scaleY(1); }
+  52% { transform: translate(.3px, -.2px) rotate(1deg) scaleY(1); }
+  54%, 58% { transform: translate(0, 0) rotate(0deg) scaleY(1); }
+  60% { transform: translate(-.5px, -.2px) rotate(-2deg) scaleY(1); }
+  62% { transform: translate(.5px, .2px) rotate(2deg) scaleY(1); }
+  64% { transform: translate(-.4px, 0) rotate(-1.5deg) scaleY(1); }
+  66% { transform: translate(.4px, 0) rotate(1.5deg) scaleY(1); }
+  68% { transform: translate(-.3px, .2px) rotate(-1deg) scaleY(1); }
+  70% { transform: translate(.3px, -.2px) rotate(1deg) scaleY(1); }
+  72%, 84% { transform: translate(0, 0) rotate(0deg) scaleY(1); }
+  86% { transform: translate(0, 0) rotate(0deg) scaleY(.65); }
+  88% { transform: translate(0, 0) rotate(0deg) scaleY(.08); }
+  90% { transform: translate(0, 0) rotate(0deg) scaleY(.65); }
+  92%, 100% { transform: translate(0, 0) rotate(0deg) scaleY(1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .join-eye-mark img { animation: none; }
