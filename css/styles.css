@@ -70,7 +70,7 @@ body::before {
 .site-brand:hover .brand-letter:nth-of-type(8), .site-brand:focus-visible .brand-letter:nth-of-type(8) { --rainbow-position: 87.5%; animation-delay: -3.15s, -1.26s; }
 .site-brand:hover .brand-letter:nth-of-type(9), .site-brand:focus-visible .brand-letter:nth-of-type(9) { --rainbow-position: 100%; animation-delay: -3.6s, -1.44s; }
 @keyframes brand-rainbow-flow { from { background-position: var(--rainbow-position) 50%; } to { background-position: calc(var(--rainbow-position) + 100%) 50%; } }
-@keyframes brand-letter-wave { 0%, 100% { scale: 1 1; } 42% { scale: 1.28 1.28; } }
+@keyframes brand-letter-wave { 0%, 100% { scale: 1 1; } 42% { scale: 1.65 1.65; } }
 @media (prefers-reduced-motion: reduce) { .site-brand:hover .brand-letter, .site-brand:focus-visible .brand-letter { animation: none; } }
 .site-header .social-links a { padding: 4px; background: transparent; color: #fffde0; border-radius: 0; transition: color 0.18s ease, transform 0.18s ease; }
 .site-header .social-links a:hover, .site-header .social-links a:focus-visible { color: var(--accent); transform: translateY(-2px); opacity: 1; }
