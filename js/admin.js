@@ -12,6 +12,8 @@
   const trackList = document.getElementById("admin-track-list");
   const saveButton = document.getElementById("save-track");
   const cancelButton = document.getElementById("cancel-edit");
+  const vibeSelect = document.getElementById("vibe-select");
+  const newVibeInput = document.getElementById("new-vibe");
   let catalogue = [];
   let authChangeRefresh = false;
 
@@ -58,6 +60,7 @@
       return;
     }
     catalogue = data || [];
+    populateVibes(vibeSelect.value === "__add_new__" ? "WEST COAST" : vibeSelect.value);
     document.getElementById("track-count").textContent = catalogue.length + " TRACKS";
     trackList.innerHTML = catalogue.length ? catalogue.map((track, position) => {
       const art = track.artwork_path ? publicUrl("artwork", track.artwork_path) : "assets/album-art/tha-slime.jpg";
@@ -158,11 +161,34 @@
     trackList.querySelectorAll(".admin-track").forEach(row => row.classList.remove("is-dragging","drag-before","drag-after"));
   });
 
+  function populateVibes(selectedValue = "WEST COAST") {
+    const currentVibes = [...new Set(catalogue
+      .map(track => displayGenre(track.genre))
+      .filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    const selected = displayGenre(selectedValue || "WEST COAST");
+    if (!currentVibes.includes(selected)) currentVibes.push(selected);
+    currentVibes.sort((a, b) => a.localeCompare(b));
+    vibeSelect.innerHTML = currentVibes
+      .map(vibe => '<option value="' + safe(vibe) + '">' + safe(vibe) + '</option>')
+      .join("") + '<option value="__add_new__">＋ ADD A NEW VIBE</option>';
+    vibeSelect.value = selected;
+    newVibeInput.hidden = true;
+    newVibeInput.required = false;
+    newVibeInput.value = "";
+  }
+
+  vibeSelect.addEventListener("change", () => {
+    const adding = vibeSelect.value === "__add_new__";
+    newVibeInput.hidden = !adding;
+    newVibeInput.required = adding;
+    if (adding) newVibeInput.focus();
+  });
+
   function resetEditor() {
     trackForm.reset();
     trackForm.elements.id.value = "";
     trackForm.elements.artist.value = "Strange Soul";
-    trackForm.elements.genre.value = "WEST COAST";
+    populateVibes("WEST COAST");
     trackForm.elements.audio.required = true;
     document.getElementById("editor-heading").textContent = "ADD A NEW TRACK";
     saveButton.textContent = "SAVE TRACK";
@@ -184,7 +210,7 @@
       trackForm.elements.artist.value = track.artist;
       trackForm.elements.bpm.value = track.bpm ?? "";
       trackForm.elements.musical_key.value = track.musical_key || "";
-      trackForm.elements.genre.value = displayGenre(track.genre);
+      populateVibes(displayGenre(track.genre));
       trackForm.elements.is_published.checked = track.is_published;
       trackForm.elements.audio.required = false;
       document.getElementById("editor-heading").textContent = "EDIT TRACK";
@@ -409,12 +435,14 @@
     let uploadedArtPath = null;
     try {
       uploadStatus.textContent = "Preparing your track…";
+      const chosenVibe = String(form.get("genre") === "__add_new__" ? newVibeInput.value : form.get("genre") || "").trim();
+      if (!chosenVibe) throw new Error("Choose a vibe or enter a name for your new vibe.");
       const record = {
         title: String(form.get("title") || "").trim(),
         artist: String(form.get("artist") || "Strange Soul").trim(),
         bpm: form.get("bpm") ? Number(form.get("bpm")) : null,
         musical_key: String(form.get("musical_key") || "").trim() || null,
-        genre: displayGenre(String(form.get("genre") || "WEST COAST").trim()),
+        genre: displayGenre(String(form.get("genre") === "__add_new__" ? newVibeInput.value : form.get("genre") || "WEST COAST").trim()),
         is_published: form.get("is_published") === "on",
       };
       if (hasAudio) {
