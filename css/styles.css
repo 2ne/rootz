@@ -189,7 +189,14 @@ body::before {
 .corner-link-wrap { position: fixed; z-index: 30; left: 0; top: 50%; width: min(340px, calc(100vw - 52px)); height: 1px; transform: translateY(-50%); pointer-events: none; }
 .join-eye-toggle { position: absolute; z-index: 2; left: 0; top: 50%; display: grid; place-items: center; width: 52px; height: 58px; padding: 7px; border: 0; border-radius: 0 10px 10px 0; background: #07110b; box-shadow: 3px 5px 18px rgba(0,0,0,.4); cursor: pointer; pointer-events: auto; transform: translateY(-50%); transition: background .2s ease; }
 .join-eye-toggle:hover, .join-eye-toggle:focus-visible { background: #142a25; outline: 1px solid rgba(253,181,21,.55); outline-offset: -2px; }
-.join-eye-toggle img { display: block; width: 38px; height: 38px; object-fit: contain; transform-origin: center; animation: join-eye-blink 5.2s infinite; }
+.join-eye-toggle img { display: block; width: 38px; height: 38px; object-fit: contain; transform-origin: center; animation: join-eye-jiggle 2.8s ease-in-out infinite, join-eye-blink 5.2s infinite; }
+@keyframes join-eye-jiggle {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  18% { transform: rotate(-2deg) translateY(-1px); }
+  36% { transform: rotate(2deg) translateY(0); }
+  54% { transform: rotate(-1.5deg) translateY(-1px); }
+  72% { transform: rotate(1.5deg) translateY(0); }
+}
 @keyframes join-eye-blink {
   0%, 93%, 100% { transform: scaleY(1); }
   94% { transform: scaleY(.08); }
