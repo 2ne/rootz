@@ -7,11 +7,9 @@
 .admin-body::before{display:block!important;content:""!important;opacity:.35!important}.admin-body .admin-shell{position:relative;z-index:1}.admin-body .admin-panel{background:#000!important;opacity:1!important;}
 
 
-/* Drag-and-drop upload areas */
-.admin-file-drop{position:relative;display:grid;gap:9px;padding:16px;border:1px dashed rgba(253,181,21,.48);border-radius:8px;background:rgba(255,253,224,.035);cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
-.admin-file-drop:hover,.admin-file-drop:focus-within{border-color:#fdb515;background:rgba(253,181,21,.075)}
-.admin-file-drop.is-drag-over{border:2px dashed #fdb515;background:rgba(253,181,21,.14);transform:scale(1.006)}
-.admin-drop-prompt{display:grid;gap:5px;min-height:54px;align-content:center;text-align:center;pointer-events:none}
-.admin-drop-prompt strong{color:#fdb515;font-size:11px;letter-spacing:1.4px}
-.admin-file-name{color:rgba(255,253,224,.58);font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
-.admin-file-drop input[type=file]{cursor:pointer}
+
+/* Native file inputs fill the drop targets so the browser handles dropped files. */
+.admin-file-drop{position:relative;overflow:hidden;min-height:112px}
+.admin-file-drop .admin-drop-prompt,.admin-file-drop .admin-hint{position:relative;z-index:1;pointer-events:none}
+.admin-file-drop input[type=file]{position:absolute;inset:0;z-index:2;width:100%;height:100%;min-height:0!important;padding:0!important;opacity:0;cursor:pointer}
+.admin-file-drop.is-drag-over{border:2px dashed #fdb515;background:rgba(253,181,21,.14)}
