@@ -17,3 +17,4 @@
 .admin-file-drop .admin-hint{position:relative;z-index:1;pointer-events:none;margin:0}
 .admin-file-drop input[type=file]{position:absolute;inset:0;z-index:2;width:100%;height:100%;min-height:0!important;padding:0!important;opacity:0;cursor:pointer}
 .admin-file-drop.is-drag-over{border:2px dashed #fdb515;background:rgba(253,181,21,.14)}
+.admin-form select{width:100%;min-height:44px;padding:10px 12px;border:1px solid rgba(255,253,224,.18);border-radius:6px;background:#030805;color:#fffde0;font:inherit;font-size:13px;letter-spacing:0}.admin-form select:focus{outline:1px solid #fdb515;border-color:#fdb515}.admin-form [hidden]{display:none!important}
