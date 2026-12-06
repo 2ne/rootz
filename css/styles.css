@@ -373,7 +373,7 @@ body::before {
 #connect-heading:focus-visible .contact-letter:nth-of-type(8) { animation-delay: -1.26s; }
 #connect-heading:hover .contact-letter:nth-of-type(9),
 #connect-heading:focus-visible .contact-letter:nth-of-type(9) { animation-delay: -1.44s; }
-@keyframes contact-letter-wave { 0%, 100% { transform: scale(1); } 42% { transform: scale(1.15); } }
+@keyframes contact-letter-wave { 0%, 100% { transform: scale(1); } 42% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) {
   #connect-heading:hover .contact-letter,
   #connect-heading:focus-visible .contact-letter { animation: contact-letter-wave 1.65s ease-in-out infinite !important; }
