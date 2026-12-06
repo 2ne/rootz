@@ -218,79 +218,28 @@
   const audioInput = trackForm.elements.audio;
   const artworkInput = trackForm.elements.artwork;
 
-  // Robust desktop file drops: resolve the upload zone from the pointer position,
-  // because some browsers report BODY/DOCUMENT as the drop target.
+  // Let the native file input receive drops directly. This avoids cancelling
+  // browser drag/drop defaults and works consistently across desktop browsers.
   const fileDropZones = [...trackForm.querySelectorAll("[data-file-drop]")];
-  const isFileDrag = (event) => {
-    const types = Array.from(event.dataTransfer?.types || []);
-    return types.includes("Files") || types.includes("application/x-moz-file") ||
-      (event.type === "drop" && !!event.dataTransfer?.files?.length);
-  };
-  const fileZoneFor = (event) => {
-    const pathTarget = (event.composedPath?.() || []).find(node =>
-      node instanceof Element && node.matches?.("[data-file-drop], [data-file-drop] *")
-    );
-    const pointed = document.elementFromPoint(event.clientX, event.clientY);
-    const target = pathTarget || pointed || event.target;
-    return target instanceof Element ? target.closest("[data-file-drop]") : null;
-  };
-  const clearDropHighlights = () => fileDropZones.forEach(zone => zone.classList.remove("is-drag-over"));
-
-  document.addEventListener("dragenter", (event) => {
-    if (!isFileDrag(event)) return;
-    event.preventDefault();
-    const zone = fileZoneFor(event);
-    fileDropZones.forEach(item => item.classList.toggle("is-drag-over", item === zone));
-  }, true);
-
-  document.addEventListener("dragover", (event) => {
-    if (!isFileDrag(event)) return;
-    event.preventDefault();
-    const zone = fileZoneFor(event);
-    fileDropZones.forEach(item => item.classList.toggle("is-drag-over", item === zone));
-    if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
-  }, true);
-
-  document.addEventListener("drop", (event) => {
-    if (!isFileDrag(event)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    const zone = fileZoneFor(event);
-    clearDropHighlights();
-    if (!zone) return;
-
+  fileDropZones.forEach((zone) => {
     const input = zone.querySelector('input[type="file"]');
     const hint = zone.querySelector(".admin-file-name");
-    const files = Array.from(event.dataTransfer.files || []);
-    const accepted = file => input === audioInput
-      ? (file.type === "audio/mpeg" || /\.mp3$/i.test(file.name))
-      : (/^image\/(png|jpeg|webp)$/.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name));
-    const file = files.find(accepted);
-    if (!file) {
-      hint.textContent = input === audioInput
-        ? "No MP3 detected — please drop an .mp3 file here."
-        : "No supported image detected — use PNG, JPG or WEBP.";
-      return;
-    }
-
-    try {
-      const transfer = new DataTransfer();
-      transfer.items.add(file);
-      input.files = transfer.files;
-      input.dispatchEvent(new Event("change", { bubbles: true }));
-      hint.textContent = "Selected: " + file.name;
-    } catch (error) {
-      hint.textContent = "Your browser couldn't attach the dropped file. Please click to browse.";
-      console.error("PHUNK CULT file drop failed:", error);
-    }
-  }, true);
-
-  document.addEventListener("dragleave", (event) => {
-    if (!isFileDrag(event)) return;
-    const zone = fileZoneFor(event);
-    if (zone && !zone.contains(event.relatedTarget)) zone.classList.remove("is-drag-over");
-  }, true);
-  document.addEventListener("dragend", clearDropHighlights, true);
+    const updateFileName = () => {
+      const file = input.files && input.files[0];
+      hint.textContent = file
+        ? "Selected: " + file.name
+        : (input === audioInput ? "Drop an MP3 here, or click to browse." : "Drop cover art here, or click to browse.");
+      zone.classList.remove("is-drag-over");
+    };
+    input.addEventListener("change", updateFileName);
+    ["dragenter", "dragover"].forEach(type => zone.addEventListener(type, event => {
+      event.preventDefault();
+      zone.classList.add("is-drag-over");
+    }));
+    ["dragleave", "drop"].forEach(type => zone.addEventListener(type, () => {
+      zone.classList.remove("is-drag-over");
+    }));
+  });
 
   const analysisStatus = document.getElementById("analysis-status");
   let analysisRun = 0;
