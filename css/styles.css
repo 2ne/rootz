@@ -109,8 +109,8 @@ body::before {
 }
 .nyan-bubble {
   position: absolute;
-  top: 388px;
-  left: 1288px;
+  top: 408px;
+  left: 1298px;
   z-index: 2;
   padding: 10px 16px;
   border: 0;
