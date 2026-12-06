@@ -218,55 +218,62 @@
   const audioInput = trackForm.elements.audio;
   const artworkInput = trackForm.elements.artwork;
 
-  // Allow files to be dropped directly onto their matching upload areas.
+  // Handle file drops at document level in capture phase so labels and nested
+  // elements cannot swallow the drop before it reaches the upload target.
   const fileDropZones = [...trackForm.querySelectorAll("[data-file-drop]")];
+  const fileZoneFor = (target) => target instanceof Element ? target.closest("[data-file-drop]") : null;
   const isFileDrag = (event) => Array.from(event.dataTransfer?.types || []).includes("Files");
+
   document.addEventListener("dragover", (event) => {
-    if (isFileDrag(event)) event.preventDefault();
-  });
+    if (!isFileDrag(event)) return;
+    event.preventDefault();
+    const zone = fileZoneFor(event.target);
+    fileDropZones.forEach((item) => item.classList.toggle("is-drag-over", item === zone));
+  }, true);
+
+  document.addEventListener("dragleave", (event) => {
+    if (!isFileDrag(event)) return;
+    const zone = fileZoneFor(event.target);
+    if (zone && !zone.contains(event.relatedTarget)) zone.classList.remove("is-drag-over");
+  }, true);
+
   document.addEventListener("drop", (event) => {
-    if (isFileDrag(event)) event.preventDefault();
-  });
-  fileDropZones.forEach((zone) => {
+    if (!isFileDrag(event)) return;
+    event.preventDefault();
+    const zone = fileZoneFor(event.target);
+    fileDropZones.forEach((item) => item.classList.remove("is-drag-over"));
+    if (!zone) return;
+
     const input = zone.querySelector('input[type="file"]');
     const hint = zone.querySelector(".admin-file-name");
+    const files = Array.from(event.dataTransfer.files || []);
     const accepted = (file) => {
-      if (!file) return false;
       if (input === audioInput) return file.type === "audio/mpeg" || /\.mp3$/i.test(file.name);
       return /^image\/(png|jpeg|webp)$/.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name);
     };
-    const showFile = () => {
-      const file = input.files && input.files[0];
-      hint.textContent = file ? "Selected: " + file.name : (input === audioInput ? "Drop an MP3 here, or click to browse." : "Drop cover art here, or click to browse.");
-    };
-    ["dragenter", "dragover"].forEach((type) => zone.addEventListener(type, (event) => {
-      if (!isFileDrag(event)) return;
-      event.preventDefault();
-      event.stopPropagation();
-      zone.classList.add("is-drag-over");
-    }));
-    ["dragleave", "dragend"].forEach((type) => zone.addEventListener(type, (event) => {
-      if (type === "dragleave" && zone.contains(event.relatedTarget)) return;
-      zone.classList.remove("is-drag-over");
-    }));
-    zone.addEventListener("drop", (event) => {
-      if (!isFileDrag(event)) return;
-      event.preventDefault();
-      event.stopPropagation();
-      zone.classList.remove("is-drag-over");
-      const file = Array.from(event.dataTransfer.files || []).find(accepted);
-      if (!file) {
-        hint.textContent = input === audioInput ? "Please drop an MP3 audio file." : "Please drop a PNG, JPG or WEBP image.";
-        return;
-      }
+    const file = files.find(accepted);
+    if (!file) {
+      hint.textContent = input === audioInput
+        ? "That file isn't an MP3. Please drop an MP3 audio file."
+        : "Unsupported image. Please use PNG, JPG or WEBP.";
+      return;
+    }
+
+    try {
       const transfer = new DataTransfer();
       transfer.items.add(file);
       input.files = transfer.files;
       input.dispatchEvent(new Event("change", { bubbles: true }));
-      showFile();
-    });
-    input.addEventListener("change", showFile);
-  });
+      hint.textContent = "Selected: " + file.name;
+    } catch (error) {
+      hint.textContent = "Couldn't attach that file — please click to browse instead.";
+      console.error("PHUNK CULT file drop failed:", error);
+    }
+  }, true);
+
+  document.addEventListener("dragend", () => {
+    fileDropZones.forEach((zone) => zone.classList.remove("is-drag-over"));
+  }, true);
 
   const analysisStatus = document.getElementById("analysis-status");
   let analysisRun = 0;
