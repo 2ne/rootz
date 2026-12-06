@@ -119,6 +119,7 @@ window.ROOTS_CONFIG = {
   socials: [
     { label: "Twitch", href: "https://www.twitch.tv/strangesoul_", icon: "twitch" },
     { label: "Instagram", href: "https://www.instagram.com/strangesoulmusic/", icon: "instagram" },
+    { label: "Bandcamp", href: "https://strangesoulmusic.bandcamp.com/", icon: "bandcamp" },
     { label: "Spotify", href: "https://open.spotify.com/playlist/6MjalpkReEJVIc2rivrljc?si=uGwMq9KOTImWAMr7NxyCFg", icon: "spotify" },
     { label: "SoundCloud", href: "https://soundcloud.com/strgsl", icon: "soundcloud" },
     { label: "YouTube", href: "https://www.youtube.com/@strangesoulmusic", icon: "youtube" },
