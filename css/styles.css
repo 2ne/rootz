@@ -78,6 +78,8 @@ body::before {
 .site-header .social-links a[data-social="twitch"]:focus-visible { color: #61259f; }
 .site-header .social-links a[data-social="instagram"]:hover,
 .site-header .social-links a[data-social="instagram"]:focus-visible { color: #0082cd; }
+.site-header .social-links a[data-social="bandcamp"]:hover,
+.site-header .social-links a[data-social="bandcamp"]:focus-visible { color: #629aa9; }
 .site-header .social-links a[data-social="spotify"]:hover,
 .site-header .social-links a[data-social="spotify"]:focus-visible { color: #00af40; }
 .site-header .social-links a[data-social="soundcloud"]:hover,
