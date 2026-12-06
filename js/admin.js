@@ -228,7 +228,7 @@
       const file = input.files && input.files[0];
       hint.textContent = file
         ? "Selected: " + file.name
-        : (input === audioInput ? "Drop an MP3 here, or click to browse." : "Drop cover art here, or click to browse.");
+        : (input === audioInput ? "Drop an MP3 or WAV here, or click to browse." : "Drop cover art here, or click to browse.");
       zone.classList.remove("is-drag-over");
     };
     input.addEventListener("change", updateFileName);
@@ -404,7 +404,7 @@
     const artFile = form.get("artwork");
     const hasAudio = audioFile instanceof File && audioFile.size > 0;
     const hasArt = artFile instanceof File && artFile.size > 0;
-    if (!existing && !hasAudio) { uploadStatus.textContent = "Choose an MP3 to upload."; saveButton.disabled = false; return; }
+    if (!existing && !hasAudio) { uploadStatus.textContent = "Choose an MP3 or WAV file to upload."; saveButton.disabled = false; return; }
     let uploadedAudioPath = null;
     let uploadedArtPath = null;
     try {
@@ -419,9 +419,15 @@
       };
       if (hasAudio) {
         const duration = await readAudioDuration(audioFile);
-        const path = Date.now() + "-" + slug(record.title) + ".mp3";
-        uploadStatus.textContent = "Uploading MP3…";
-        const { error } = await client.storage.from("music").upload(path, audioFile, { contentType: "audio/mpeg", upsert: false });
+        const extension = audioFile.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "");
+        const audioMime = ({
+          mp3: "audio/mpeg",
+          wav: "audio/wav",
+        })[extension];
+        if (!audioMime) throw new Error("Please choose an MP3 or WAV audio file.");
+        const path = Date.now() + "-" + slug(record.title) + "." + extension;
+        uploadStatus.textContent = "Uploading audio…";
+        const { error } = await client.storage.from("music").upload(path, audioFile, { contentType: audioMime, upsert: false });
         if (error) throw error;
         uploadedAudioPath = path;
         record.audio_path = path;
