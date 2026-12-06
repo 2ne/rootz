@@ -58,8 +58,8 @@ body::before {
 .logo-waveform:focus-visible { filter: drop-shadow(0 0 4px rgba(253, 181, 21, 0.7)); }
 .site-header .social-links { position: fixed; z-index: 15; top: 22px; right: 24px; left: auto; gap: 18px; align-items: center; }
 .site-brand { position: fixed; z-index: 15; top: 16px; left: 24px; display: block; color: var(--text); font-family: "Rafaella", var(--font); font-size: 32.4px; font-weight: 400; line-height: 1.15; text-decoration: none; white-space: nowrap; transition: transform 0.18s ease; }
-.site-brand .brand-letter { display: inline-block; transform-origin: center bottom; will-change: scale; color: transparent; -webkit-text-fill-color: transparent; background-image: linear-gradient(90deg, #61259f 0%, #0082cd 25%, #00af40 50%, #fbdd01 75%, #e31d1a 100%); background-size: 900% 100%; background-clip: text; -webkit-background-clip: text; background-position: var(--rainbow-position, 0%) 50%; }
-.site-brand:hover .brand-letter, .site-brand:focus-visible .brand-letter { animation: brand-rainbow-flow 3.6s linear infinite, brand-letter-wave 1.65s ease-in-out infinite; }
+.site-brand .brand-letter { display: inline-block; transform-origin: center bottom; will-change: transform; color: #fffde0; -webkit-text-fill-color: #fffde0; background-image: none; }
+.site-brand:hover .brand-letter, .site-brand:focus-visible .brand-letter { color: transparent; -webkit-text-fill-color: transparent; background-image: linear-gradient(90deg, #61259f 0%, #0082cd 25%, #00af40 50%, #fbdd01 75%, #e31d1a 100%); background-size: 900% 100%; background-clip: text; -webkit-background-clip: text; background-position: var(--rainbow-position, 0%) 50%; animation: brand-rainbow-flow 3.6s linear infinite, brand-letter-wave 1.65s ease-in-out infinite; }
 .site-brand:hover .brand-letter:nth-of-type(1), .site-brand:focus-visible .brand-letter:nth-of-type(1) { --rainbow-position: 0%; animation-delay: 0s, 0s; }
 .site-brand:hover .brand-letter:nth-of-type(2), .site-brand:focus-visible .brand-letter:nth-of-type(2) { --rainbow-position: 12.5%; animation-delay: -.45s, -.18s; }
 .site-brand:hover .brand-letter:nth-of-type(3), .site-brand:focus-visible .brand-letter:nth-of-type(3) { --rainbow-position: 25%; animation-delay: -.9s, -.36s; }
@@ -70,7 +70,7 @@ body::before {
 .site-brand:hover .brand-letter:nth-of-type(8), .site-brand:focus-visible .brand-letter:nth-of-type(8) { --rainbow-position: 87.5%; animation-delay: -3.15s, -1.26s; }
 .site-brand:hover .brand-letter:nth-of-type(9), .site-brand:focus-visible .brand-letter:nth-of-type(9) { --rainbow-position: 100%; animation-delay: -3.6s, -1.44s; }
 @keyframes brand-rainbow-flow { from { background-position: var(--rainbow-position) 50%; } to { background-position: calc(var(--rainbow-position) + 100%) 50%; } }
-@keyframes brand-letter-wave { 0%, 100% { transform: scale(1); } 42% { transform: scale(1.55); } }
+@keyframes brand-letter-wave { 0%, 100% { transform: scale(1); } 42% { transform: scale(1.22); } }
 @media (prefers-reduced-motion: reduce) { .site-brand:hover .brand-letter, .site-brand:focus-visible .brand-letter { animation: none; } }
 .site-header .social-links a { padding: 4px; background: transparent; color: #fffde0; border-radius: 0; transition: color 0.18s ease, transform 0.18s ease; }
 .site-header .social-links a:hover, .site-header .social-links a:focus-visible { color: var(--accent); transform: translateY(-2px); opacity: 1; }
