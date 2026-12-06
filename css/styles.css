@@ -348,3 +348,30 @@ body::before {
     animation: brand-rainbow-flow 3.6s linear infinite, brand-letter-wave 1.35s ease-in-out infinite !important;
   }
 }
+
+#connect-heading .contact-letter { display: inline-block; transform-origin: center bottom; }
+#connect-heading:hover .contact-letter,
+#connect-heading:focus-visible .contact-letter { animation: contact-letter-wave 1.65s ease-in-out infinite; }
+#connect-heading:hover .contact-letter:nth-of-type(1),
+#connect-heading:focus-visible .contact-letter:nth-of-type(1) { animation-delay: 0s; }
+#connect-heading:hover .contact-letter:nth-of-type(2),
+#connect-heading:focus-visible .contact-letter:nth-of-type(2) { animation-delay: -.18s; }
+#connect-heading:hover .contact-letter:nth-of-type(3),
+#connect-heading:focus-visible .contact-letter:nth-of-type(3) { animation-delay: -.36s; }
+#connect-heading:hover .contact-letter:nth-of-type(4),
+#connect-heading:focus-visible .contact-letter:nth-of-type(4) { animation-delay: -.54s; }
+#connect-heading:hover .contact-letter:nth-of-type(5),
+#connect-heading:focus-visible .contact-letter:nth-of-type(5) { animation-delay: -.72s; }
+#connect-heading:hover .contact-letter:nth-of-type(6),
+#connect-heading:focus-visible .contact-letter:nth-of-type(6) { animation-delay: -.9s; }
+#connect-heading:hover .contact-letter:nth-of-type(7),
+#connect-heading:focus-visible .contact-letter:nth-of-type(7) { animation-delay: -1.08s; }
+#connect-heading:hover .contact-letter:nth-of-type(8),
+#connect-heading:focus-visible .contact-letter:nth-of-type(8) { animation-delay: -1.26s; }
+#connect-heading:hover .contact-letter:nth-of-type(9),
+#connect-heading:focus-visible .contact-letter:nth-of-type(9) { animation-delay: -1.44s; }
+@keyframes contact-letter-wave { 0%, 100% { transform: scale(1); } 42% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) {
+  #connect-heading:hover .contact-letter,
+  #connect-heading:focus-visible .contact-letter { animation: contact-letter-wave 1.65s ease-in-out infinite !important; }
+}
