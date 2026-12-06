@@ -218,44 +218,58 @@
   const audioInput = trackForm.elements.audio;
   const artworkInput = trackForm.elements.artwork;
 
-  // Handle file drops at document level in capture phase so labels and nested
-  // elements cannot swallow the drop before it reaches the upload target.
+  // Robust desktop file drops: resolve the upload zone from the pointer position,
+  // because some browsers report BODY/DOCUMENT as the drop target.
   const fileDropZones = [...trackForm.querySelectorAll("[data-file-drop]")];
-  const fileZoneFor = (target) => target instanceof Element ? target.closest("[data-file-drop]") : null;
-  const isFileDrag = (event) => Array.from(event.dataTransfer?.types || []).includes("Files");
+  const isFileDrag = (event) => {
+    const types = Array.from(event.dataTransfer?.types || []);
+    return types.includes("Files") || types.includes("application/x-moz-file") ||
+      (event.type === "drop" && !!event.dataTransfer?.files?.length);
+  };
+  const fileZoneFor = (event) => {
+    const pathTarget = (event.composedPath?.() || []).find(node =>
+      node instanceof Element && node.matches?.("[data-file-drop], [data-file-drop] *")
+    );
+    const pointed = document.elementFromPoint(event.clientX, event.clientY);
+    const target = pathTarget || pointed || event.target;
+    return target instanceof Element ? target.closest("[data-file-drop]") : null;
+  };
+  const clearDropHighlights = () => fileDropZones.forEach(zone => zone.classList.remove("is-drag-over"));
+
+  document.addEventListener("dragenter", (event) => {
+    if (!isFileDrag(event)) return;
+    event.preventDefault();
+    const zone = fileZoneFor(event);
+    fileDropZones.forEach(item => item.classList.toggle("is-drag-over", item === zone));
+  }, true);
 
   document.addEventListener("dragover", (event) => {
     if (!isFileDrag(event)) return;
     event.preventDefault();
-    const zone = fileZoneFor(event.target);
-    fileDropZones.forEach((item) => item.classList.toggle("is-drag-over", item === zone));
-  }, true);
-
-  document.addEventListener("dragleave", (event) => {
-    if (!isFileDrag(event)) return;
-    const zone = fileZoneFor(event.target);
-    if (zone && !zone.contains(event.relatedTarget)) zone.classList.remove("is-drag-over");
+    const zone = fileZoneFor(event);
+    fileDropZones.forEach(item => item.classList.toggle("is-drag-over", item === zone));
+    if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
   }, true);
 
   document.addEventListener("drop", (event) => {
     if (!isFileDrag(event)) return;
     event.preventDefault();
-    const zone = fileZoneFor(event.target);
-    fileDropZones.forEach((item) => item.classList.remove("is-drag-over"));
+    event.stopPropagation();
+    const zone = fileZoneFor(event);
+    clearDropHighlights();
     if (!zone) return;
 
     const input = zone.querySelector('input[type="file"]');
     const hint = zone.querySelector(".admin-file-name");
     const files = Array.from(event.dataTransfer.files || []);
-    const accepted = (file) => {
-      if (input === audioInput) return file.type === "audio/mpeg" || /\.mp3$/i.test(file.name);
-      return /^image\/(png|jpeg|webp)$/.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name);
-    };
+    const accepted = file => input === audioInput
+      ? (file.type === "audio/mpeg" || /\.mp3$/i.test(file.name))
+      : (/^image\/(png|jpeg|webp)$/.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name));
     const file = files.find(accepted);
     if (!file) {
       hint.textContent = input === audioInput
-        ? "That file isn't an MP3. Please drop an MP3 audio file."
-        : "Unsupported image. Please use PNG, JPG or WEBP.";
+        ? "No MP3 detected — please drop an .mp3 file here."
+        : "No supported image detected — use PNG, JPG or WEBP.";
       return;
     }
 
@@ -266,14 +280,17 @@
       input.dispatchEvent(new Event("change", { bubbles: true }));
       hint.textContent = "Selected: " + file.name;
     } catch (error) {
-      hint.textContent = "Couldn't attach that file — please click to browse instead.";
+      hint.textContent = "Your browser couldn't attach the dropped file. Please click to browse.";
       console.error("PHUNK CULT file drop failed:", error);
     }
   }, true);
 
-  document.addEventListener("dragend", () => {
-    fileDropZones.forEach((zone) => zone.classList.remove("is-drag-over"));
+  document.addEventListener("dragleave", (event) => {
+    if (!isFileDrag(event)) return;
+    const zone = fileZoneFor(event);
+    if (zone && !zone.contains(event.relatedTarget)) zone.classList.remove("is-drag-over");
   }, true);
+  document.addEventListener("dragend", clearDropHighlights, true);
 
   const analysisStatus = document.getElementById("analysis-status");
   let analysisRun = 0;
