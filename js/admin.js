@@ -232,8 +232,8 @@
     const hint = zone.querySelector(".admin-file-name");
     const accepted = (file) => {
       if (!file) return false;
-      if (input === audioInput) return file.type === "audio/mpeg" || /\\.mp3$/i.test(file.name);
-      return /^image\\/(png|jpeg|webp)$/.test(file.type) || /\\.(png|jpe?g|webp)$/i.test(file.name);
+      if (input === audioInput) return file.type === "audio/mpeg" || /\.mp3$/i.test(file.name);
+      return /^image\/(png|jpeg|webp)$/.test(file.type) || /\.(png|jpe?g|webp)$/i.test(file.name);
     };
     const showFile = () => {
       const file = input.files && input.files[0];
