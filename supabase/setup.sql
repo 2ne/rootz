@@ -69,7 +69,7 @@ using (public.is_phunk_admin());
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values
-  ('music', 'music', true, 524288000, array['audio/mpeg','audio/mp3']),
+  ('music', 'music', true, 524288000, array['audio/mpeg','audio/mp3','audio/wav','audio/x-wav','audio/wave','audio/vnd.wave']),
   ('artwork', 'artwork', true, 10485760, array['image/jpeg','image/png','image/webp'])
 on conflict (id) do update set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
