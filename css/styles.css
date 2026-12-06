@@ -189,20 +189,22 @@ body::before {
 .corner-link-wrap { position: fixed; z-index: 30; left: 0; top: 50%; width: min(340px, calc(100vw - 52px)); height: 1px; transform: translateY(-50%); pointer-events: none; }
 .join-eye-toggle { position: absolute; z-index: 2; left: 0; top: 50%; display: grid; place-items: center; width: 52px; height: 58px; padding: 7px; border: 0; border-radius: 0 10px 10px 0; background: #07110b; box-shadow: 3px 5px 18px rgba(0,0,0,.4); cursor: pointer; pointer-events: auto; transform: translateY(-50%); transition: background .2s ease; }
 .join-eye-toggle:hover, .join-eye-toggle:focus-visible { background: #142a25; outline: 1px solid rgba(253,181,21,.55); outline-offset: -2px; }
-.join-eye-toggle img { display: block; width: 38px; height: 38px; object-fit: contain; transform-origin: center; animation: join-eye-jiggle 2.8s ease-in-out infinite, join-eye-blink 5.2s infinite; }
-@keyframes join-eye-jiggle {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  18% { transform: rotate(-2deg) translateY(-1px); }
-  36% { transform: rotate(2deg) translateY(0); }
-  54% { transform: rotate(-1.5deg) translateY(-1px); }
-  72% { transform: rotate(1.5deg) translateY(0); }
-}
-@keyframes join-eye-blink {
-  0%, 93%, 100% { transform: scaleY(1); }
-  94% { transform: scaleY(.08); }
-  95% { transform: scaleY(1); }
-  96% { transform: scaleY(.08); }
-  97% { transform: scaleY(1); }
+.join-eye-toggle img { display: block; width: 38px; height: 38px; object-fit: contain; transform-origin: center; animation: join-eye-life 7.5s ease-in-out infinite; }
+@keyframes join-eye-life {
+  0%, 100% { transform: translateY(0) rotate(0deg) scaleY(1); }
+  8% { transform: translateY(-2px) rotate(-4deg) scaleY(1); }
+  16% { transform: translateY(1px) rotate(4deg) scaleY(1); }
+  24% { transform: translateY(-2px) rotate(-3.5deg) scaleY(1); }
+  32% { transform: translateY(1px) rotate(3.5deg) scaleY(1); }
+  40% { transform: translateY(-1px) rotate(-2.5deg) scaleY(1); }
+  48% { transform: translateY(0) rotate(2.5deg) scaleY(1); }
+  56% { transform: translateY(-1px) rotate(-2deg) scaleY(1); }
+  64% { transform: translateY(0) rotate(2deg) scaleY(1); }
+  72%, 86% { transform: translateY(0) rotate(0deg) scaleY(1); }
+  88% { transform: translateY(0) rotate(0deg) scaleY(.08); }
+  89% { transform: translateY(0) rotate(0deg) scaleY(1); }
+  90% { transform: translateY(0) rotate(0deg) scaleY(.08); }
+  91% { transform: translateY(0) rotate(0deg) scaleY(1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .join-eye-toggle img { animation: none; }
