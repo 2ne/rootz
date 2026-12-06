@@ -216,6 +216,58 @@
   });
 
   const audioInput = trackForm.elements.audio;
+  const artworkInput = trackForm.elements.artwork;
+
+  // Allow files to be dropped directly onto their matching upload areas.
+  const fileDropZones = [...trackForm.querySelectorAll("[data-file-drop]")];
+  const isFileDrag = (event) => Array.from(event.dataTransfer?.types || []).includes("Files");
+  document.addEventListener("dragover", (event) => {
+    if (isFileDrag(event)) event.preventDefault();
+  });
+  document.addEventListener("drop", (event) => {
+    if (isFileDrag(event)) event.preventDefault();
+  });
+  fileDropZones.forEach((zone) => {
+    const input = zone.querySelector('input[type="file"]');
+    const hint = zone.querySelector(".admin-file-name");
+    const accepted = (file) => {
+      if (!file) return false;
+      if (input === audioInput) return file.type === "audio/mpeg" || /\\.mp3$/i.test(file.name);
+      return /^image\\/(png|jpeg|webp)$/.test(file.type) || /\\.(png|jpe?g|webp)$/i.test(file.name);
+    };
+    const showFile = () => {
+      const file = input.files && input.files[0];
+      hint.textContent = file ? "Selected: " + file.name : (input === audioInput ? "Drop an MP3 here, or click to browse." : "Drop cover art here, or click to browse.");
+    };
+    ["dragenter", "dragover"].forEach((type) => zone.addEventListener(type, (event) => {
+      if (!isFileDrag(event)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      zone.classList.add("is-drag-over");
+    }));
+    ["dragleave", "dragend"].forEach((type) => zone.addEventListener(type, (event) => {
+      if (type === "dragleave" && zone.contains(event.relatedTarget)) return;
+      zone.classList.remove("is-drag-over");
+    }));
+    zone.addEventListener("drop", (event) => {
+      if (!isFileDrag(event)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      zone.classList.remove("is-drag-over");
+      const file = Array.from(event.dataTransfer.files || []).find(accepted);
+      if (!file) {
+        hint.textContent = input === audioInput ? "Please drop an MP3 audio file." : "Please drop a PNG, JPG or WEBP image.";
+        return;
+      }
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      input.files = transfer.files;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      showFile();
+    });
+    input.addEventListener("change", showFile);
+  });
+
   const analysisStatus = document.getElementById("analysis-status");
   let analysisRun = 0;
 
